@@ -1,0 +1,38 @@
+# System Architecture
+
+## Services
+
+### AI Query Service
+The AI Query Service is a user facing agent that queries the Product MCP Server to provide clients with product information.
+
+### Backoffice Service
+The Backoffice Service is responsible for taking user input to query the Relational Database and the External Product API.
+
+### Client Web Interface
+The Client Web Interface is a single webpage that allows clients to communicate with the AI Query Service.
+
+### External API
+The External API is a Docker container that has read-only JSON formatted details about products. It can be queried using API calls.
+
+### Relational Database
+The Relational Database is an SQL Database that contains branches, users, and stock tables. These tables contain information on branches, users, and stock respectively.
+
+### Product MCP Server
+The Product MCP Server is responsible for communicating with the External Product API and Relational Database, to provide information to the AI Query Service.
+
+## Service Communication
+### Backend Service
+ADD MERMAID FLOWCHART?!?!
+
+### Client Web Interface
+ADD MERMAID FLOWCHART?!?!
+
+## Data
+### Local Data
+Local Data will be stored in an SQL database. The database will contain three tables, Branches, Users, and Stock. Branches includes Branch ID as the primary key as well as location and address. The Users table will include the User ID as the primary key, Branch ID as a foreign key, as well as user name, email, password hash, and role. The Stock table will include the Product ID as the primary key, a Branch ID as a foreign key, and the available quantity of each product per branch.
+
+### External Data
+The product details will be stored in a read-only Docker container. This will be accessed by API calls from the Product MCP Server and the Backoffice Service.
+
+### AI Data Access
+The AI Query Service will access product and stock information by interacting with the Product MCP Server.
