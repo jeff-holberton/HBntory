@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import requests
 
-mcp = FastMCP("Programming Learning Server")
+mcp = FastMCP("Products API Fetching Server")
 
 url = "http://localhost:5001"
 def make_request(url):
@@ -29,4 +29,4 @@ def get_product(product_id: str) -> dict:
 	return make_request(url + url_parameters)
 
 if __name__ == "__main__":
-	mcp.run()
+	mcp.run(transport="http", host="localhost", port=8000)
