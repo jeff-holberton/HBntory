@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+
+"""
+Makes a model user class
+"""
+
+from sqlalchemy import Column, Integer, String
+from model_branch import Base
+
+class User(Base):
+    """
+    Represents a User in an SQL database
+    """
+
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, nullable=False)
+    branch_id = Column(Integer, ForeignKey("branches.id"), nullable=False)
+    name = Column(String(128), nullable=False)
+    email = Column(String(128), nullable=False)
+    pwd_hash = Column(String(128), unique=True, nullable=False)
+    role = Column(String(128), nullable=False)
