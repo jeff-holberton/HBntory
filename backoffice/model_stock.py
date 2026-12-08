@@ -4,7 +4,7 @@
 Makes a model Stock class
 """
 
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, ForeignKey, CheckConstraint
 from model_branch import Base
 
 
@@ -14,15 +14,11 @@ class Stock(Base):
     """
 
     __tablename__ = "stock"
+    __table_args__ = (
+        CheckConstraint("available_quantity >= 0", name="ck_quantity_not_negative"),
+    )
 
-    id = Column(Integer, primary_key=True, nullable=False)
-    branch_id = Column(Integer, ForeignKey("branches.id"), nullable=False)
+    product_id = Column(Integer, primary_key=True)
+    branch_id = Column(Integer, ForeignKey("branches.id"), primary_key=True)
     available_quantity = Column(Integer, nullable=False)
 
-
-    # Checks if changing stock below 0
-    @validate("stock")
-    def validate_stock(self, key, value):
-        if value < 0:
-            raise ValueError("Stock cannot be negative")
-        return value

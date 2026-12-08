@@ -4,7 +4,7 @@
 Makes a model user class
 """
 
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, ForeignKey
 from model_branch import Base
 
 class User(Base):
