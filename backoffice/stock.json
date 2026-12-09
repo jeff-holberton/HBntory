@@ -1,0 +1,24 @@
+{
+    "stock": [
+        {
+            "branch_id": "1",
+            "product_id": 1,
+            "available_quantity": 543
+        },
+        {
+            "branch_id": "1",
+            "product_id": 2,
+            "available_quantity": 9
+        },
+        {
+            "branch_id": "1",
+            "product_id": 3,
+            "available_quantity": 92
+        },
+        {
+            "branch_id": "1",
+            "product_id": 4,
+            "available_quantity": 0
+        }
+    ]
+}

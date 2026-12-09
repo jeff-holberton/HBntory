@@ -1,0 +1,46 @@
+{
+    "users": [ 
+        {
+            "name": "John Smith",
+            "email": "povvo04@gmail.com",
+            "pwd_hash": "hash_function(argv)1",
+            "role": "commoner",
+            "branch_id": 1
+        },
+        {
+            "name": "Sven Svensson",
+            "email": "povvo09@gmail.com",
+            "pwd_hash": "hash_function(argv)2",
+            "role": "commoner",
+            "branch_id": 2
+        },
+        {
+            "name": "Felix Harding",
+            "email": "swedishroyalty@king.org",
+            "pwd_hash": "Chris@King.org",
+            "role": "noble",
+            "branch_id": 1
+        },
+        {
+            "name": "Chris Prendergast",
+            "email": "Chris@King.org",
+            "pwd_hash": "hash_function(argv)4",
+            "role": "noble",
+            "branch_id": 1
+        },
+        {
+            "name": "Jeff Mori Ulbaldini",
+            "email": "italianstallion@horse.org",
+            "pwd_hash": "hash_function(argv)5",
+            "role": "noble",
+            "branch_id": 2
+        },
+        {
+            "name": "Nick Bath",
+            "email": "squeakyclean@fresh.org",
+            "pwd_hash": "hash_function(argv)6",
+            "role": "noble",
+            "branch_id": 2
+        }
+    ]
+}
