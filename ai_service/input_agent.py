@@ -9,7 +9,10 @@ from google.adk.agents import LlmAgent
 
 
 input_agent = LlmAgent(
-    model=LiteLlm(model="groq/openai/gpt-oss-120b"),
+    model=LiteLlm(
+        model="groq/openai/gpt-oss-120b",
+        extra_body={"reasoning_effort": "low"}
+        ),
     name="input_agent",
     instruction=(
         "You are an user request/input interpreter "
@@ -18,8 +21,8 @@ input_agent = LlmAgent(
         "The available tools are: "
         "get_product: which will get a single product by product_id or product_name from the database "
         "list_products: which will get every product from the database "
-        "Reply with only the sentence. Do not explain your choice. "
         "If the input is a product name, category, or id, use get_product. "
         "Use list_products only when the user asks for everything. "
     ),
+    
 )

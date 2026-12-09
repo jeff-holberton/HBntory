@@ -20,7 +20,13 @@ def make_request(url):
 def list_products() -> list[dict]:
 	"""Get all products and their details"""
 	url_parameters = "/api/v1/products"
-	return make_request(url + url_parameters)["results"]	 
+	return make_request(url + url_parameters)["results"]
+
+@mcp.tool()
+def list_products() -> str:
+	"""Get all products and their details"""
+	url_parameters = "/api/v1/products"
+	return json.dumps(make_request(url + url_parameters)["results"])
 
 @mcp.tool()
 def get_product(product_id: str) -> dict:
