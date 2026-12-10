@@ -17,7 +17,6 @@ def generate_stock():
     STOCK_PATH = PARENT_DIR / "config" / "stock.json"
     url = "http://localhost:5001/api/v1/products"
 
-
     # Getting product data
     response = requests.get(url)
     data = response.json()
@@ -28,7 +27,6 @@ def generate_stock():
     with Session(engine) as session:
         branches = select(Branch.id)
         branch_ids = session.scalars(branches).all() 
-
 
     # Creating Python dictionary for stock data
     total_stock = {}
