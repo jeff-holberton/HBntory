@@ -18,5 +18,5 @@ class User(Base):
     branch_id = Column(Integer, ForeignKey("branches.id"), nullable=False)
     name = Column(String(128), nullable=False)
     email = Column(String(128), nullable=False, unique=True)
-    pwd_hash = Column(String(128) nullable=False)
+    pwd_hash = Column(String(128), nullable=False)
     role = Column(String(128), nullable=False)
