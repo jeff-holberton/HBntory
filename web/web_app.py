@@ -24,5 +24,5 @@ def chat():
 		return jsonify({"error": "The assistant is unavailable"}), 502
 	return jsonify({"reply": reply})
 
-if __name__ == "__main__":
+def startApp():
 	app.run(debug=True, port=8005)
