@@ -7,7 +7,11 @@ from google.adk.agents import LlmAgent, Agent
 
 MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://localhost:8000/mcp")
 
-
+def strip_thoughts(callback_context, llm_request):
+    for content in llm_request.contents:
+        content.parts = [p for p in content.parts if not getattr(p, "thought", False)]
+    llm_request.contents = [c for c in llm_request.contents if c.parts]
+    return None
 
 def create_requests_agent(input: str) -> Agent:
     mcp_tools = McpToolset(
@@ -28,8 +32,9 @@ def create_requests_agent(input: str) -> Agent:
                 "You are a requests agent that  "
                 "You will take an input from another agent which tells you which tool to call "
                 "You will call that tool from the mcp server and output the data received "
-                "The input to consider is: "
-                f"{input} "
+                "Do not format your response "
+                "Call the tool named in the user message exactly once. "
+                "After the tool returns, reply with only the word done."
             )
         
     return Agent(
@@ -40,4 +45,5 @@ def create_requests_agent(input: str) -> Agent:
         name="requests_agent",
         instruction=instruction,
         tools=[mcp_tools],
+        before_model_callback=strip_thoughts,
 )
