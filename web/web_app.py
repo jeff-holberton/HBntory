@@ -91,7 +91,5 @@ def api_delete_user(user_id):
         return jsonify({"error": "Could not delete user"}), 500
     return jsonify({"ok": True})
 
-
-
-if __name__ == "__main__":
+def startApp():
 	app.run(debug=True, port=8005)

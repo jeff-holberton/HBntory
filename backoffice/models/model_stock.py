@@ -5,7 +5,7 @@ Makes a model Stock class
 """
 
 from sqlalchemy import Column, Integer, String, ForeignKey, CheckConstraint
-from model_branch import Base
+from .model_branch import Base
 
 
 class Stock(Base):
