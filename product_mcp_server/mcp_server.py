@@ -16,11 +16,14 @@ def make_request(url):
 	else:
 		raise Exception(f"API failed with status {response.status_code}: {response.text}")
 
-@mcp.resource("products://catalog")
-def list_products() -> list[dict]:
-	"""Get all products and their details"""
-	url_parameters = "/api/v1/products"
-	return make_request(url + url_parameters)["results"]	 
+FIELDS = ("id", "sku", "name", "category", "brand", "unit_price")
+
+@mcp.tool()
+def list_products(limit: int = 50) -> str:
+    """List products with basic fields."""
+    results = make_request(url + "/api/v1/products")["results"]
+    slim = [{k: p[k] for k in FIELDS} for p in results[:limit]]
+    return json.dumps(slim, separators=(",", ":"))
 
 @mcp.tool()
 def get_product(product_id: str) -> dict:
