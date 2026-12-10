@@ -8,7 +8,7 @@ from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.agents import LlmAgent, Agent
-from ai_service.tools.format_product_table import format_products_table
+
 
 
 MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://localhost:8000/mcp")
@@ -27,9 +27,10 @@ def create_output_agent(input: str) -> Agent:
     )
     if input:
         instruction=(
-                "You are a formatter. Call format_products_table with the JSON in the user message. "
-                "Return only the table."
-                
+                "You format a string input into information regarding a product "
+                "Take the information given to you and output a client friendly response "
+                "Do not format for markdown, use plain text "
+                "Do not use * or -  "
             )
         
     return Agent(
@@ -40,5 +41,4 @@ def create_output_agent(input: str) -> Agent:
         name="output_agent",
         instruction=instruction,
         before_model_callback=strip_thoughts,
-        tools=[format_products_table],
 )
