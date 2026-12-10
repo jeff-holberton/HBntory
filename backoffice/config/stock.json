@@ -3,202 +3,202 @@
         {
             "branch_id": 1,
             "product_id": 1,
-            "available_quantity": 32
-        },
-        {
-            "branch_id": 1,
-            "product_id": 2,
             "available_quantity": 16
         },
         {
             "branch_id": 1,
+            "product_id": 2,
+            "available_quantity": 67
+        },
+        {
+            "branch_id": 1,
             "product_id": 3,
-            "available_quantity": 3
+            "available_quantity": 19
         },
         {
             "branch_id": 1,
             "product_id": 4,
-            "available_quantity": 60
+            "available_quantity": 6
         },
         {
             "branch_id": 1,
             "product_id": 7,
-            "available_quantity": 94
+            "available_quantity": 85
         },
         {
             "branch_id": 1,
             "product_id": 9,
-            "available_quantity": 45
-        },
-        {
-            "branch_id": 1,
-            "product_id": 12,
-            "available_quantity": 14
-        },
-        {
-            "branch_id": 1,
-            "product_id": 13,
-            "available_quantity": 22
-        },
-        {
-            "branch_id": 1,
-            "product_id": 14,
-            "available_quantity": 30
-        },
-        {
-            "branch_id": 1,
-            "product_id": 15,
-            "available_quantity": 86
-        },
-        {
-            "branch_id": 1,
-            "product_id": 16,
-            "available_quantity": 98
-        },
-        {
-            "branch_id": 1,
-            "product_id": 22,
-            "available_quantity": 8
-        },
-        {
-            "branch_id": 1,
-            "product_id": 23,
-            "available_quantity": 46
-        },
-        {
-            "branch_id": 1,
-            "product_id": 29,
             "available_quantity": 28
         },
         {
             "branch_id": 1,
-            "product_id": 30,
-            "available_quantity": 38
+            "product_id": 12,
+            "available_quantity": 51
         },
         {
             "branch_id": 1,
-            "product_id": 35,
-            "available_quantity": 92
+            "product_id": 13,
+            "available_quantity": 36
         },
         {
             "branch_id": 1,
-            "product_id": 36,
-            "available_quantity": 57
+            "product_id": 14,
+            "available_quantity": 67
         },
         {
             "branch_id": 1,
-            "product_id": 37,
-            "available_quantity": 50
-        },
-        {
-            "branch_id": 1,
-            "product_id": 38,
+            "product_id": 15,
             "available_quantity": 1
         },
         {
             "branch_id": 1,
+            "product_id": 16,
+            "available_quantity": 10
+        },
+        {
+            "branch_id": 1,
+            "product_id": 22,
+            "available_quantity": 45
+        },
+        {
+            "branch_id": 1,
+            "product_id": 23,
+            "available_quantity": 72
+        },
+        {
+            "branch_id": 1,
+            "product_id": 29,
+            "available_quantity": 93
+        },
+        {
+            "branch_id": 1,
+            "product_id": 30,
+            "available_quantity": 7
+        },
+        {
+            "branch_id": 1,
+            "product_id": 35,
+            "available_quantity": 91
+        },
+        {
+            "branch_id": 1,
+            "product_id": 36,
+            "available_quantity": 3
+        },
+        {
+            "branch_id": 1,
+            "product_id": 37,
+            "available_quantity": 84
+        },
+        {
+            "branch_id": 1,
+            "product_id": 38,
+            "available_quantity": 17
+        },
+        {
+            "branch_id": 1,
             "product_id": 40,
-            "available_quantity": 24
+            "available_quantity": 58
         },
         {
             "branch_id": 2,
             "product_id": 1,
-            "available_quantity": 84
+            "available_quantity": 60
         },
         {
             "branch_id": 2,
             "product_id": 2,
-            "available_quantity": 51
+            "available_quantity": 77
         },
         {
             "branch_id": 2,
             "product_id": 3,
-            "available_quantity": 51
+            "available_quantity": 61
         },
         {
             "branch_id": 2,
             "product_id": 4,
-            "available_quantity": 46
-        },
-        {
-            "branch_id": 2,
-            "product_id": 7,
-            "available_quantity": 39
-        },
-        {
-            "branch_id": 2,
-            "product_id": 9,
-            "available_quantity": 89
-        },
-        {
-            "branch_id": 2,
-            "product_id": 12,
-            "available_quantity": 38
-        },
-        {
-            "branch_id": 2,
-            "product_id": 13,
-            "available_quantity": 16
-        },
-        {
-            "branch_id": 2,
-            "product_id": 14,
-            "available_quantity": 18
-        },
-        {
-            "branch_id": 2,
-            "product_id": 15,
-            "available_quantity": 8
-        },
-        {
-            "branch_id": 2,
-            "product_id": 16,
-            "available_quantity": 21
-        },
-        {
-            "branch_id": 2,
-            "product_id": 22,
-            "available_quantity": 30
-        },
-        {
-            "branch_id": 2,
-            "product_id": 23,
-            "available_quantity": 18
-        },
-        {
-            "branch_id": 2,
-            "product_id": 29,
             "available_quantity": 6
         },
         {
             "branch_id": 2,
+            "product_id": 7,
+            "available_quantity": 8
+        },
+        {
+            "branch_id": 2,
+            "product_id": 9,
+            "available_quantity": 53
+        },
+        {
+            "branch_id": 2,
+            "product_id": 12,
+            "available_quantity": 84
+        },
+        {
+            "branch_id": 2,
+            "product_id": 13,
+            "available_quantity": 76
+        },
+        {
+            "branch_id": 2,
+            "product_id": 14,
+            "available_quantity": 57
+        },
+        {
+            "branch_id": 2,
+            "product_id": 15,
+            "available_quantity": 62
+        },
+        {
+            "branch_id": 2,
+            "product_id": 16,
+            "available_quantity": 75
+        },
+        {
+            "branch_id": 2,
+            "product_id": 22,
+            "available_quantity": 13
+        },
+        {
+            "branch_id": 2,
+            "product_id": 23,
+            "available_quantity": 49
+        },
+        {
+            "branch_id": 2,
+            "product_id": 29,
+            "available_quantity": 77
+        },
+        {
+            "branch_id": 2,
             "product_id": 30,
-            "available_quantity": 72
+            "available_quantity": 61
         },
         {
             "branch_id": 2,
             "product_id": 35,
-            "available_quantity": 97
+            "available_quantity": 8
         },
         {
             "branch_id": 2,
             "product_id": 36,
-            "available_quantity": 17
+            "available_quantity": 55
         },
         {
             "branch_id": 2,
             "product_id": 37,
-            "available_quantity": 68
+            "available_quantity": 51
         },
         {
             "branch_id": 2,
             "product_id": 38,
-            "available_quantity": 46
+            "available_quantity": 45
         },
         {
             "branch_id": 2,
             "product_id": 40,
-            "available_quantity": 51
+            "available_quantity": 77
         }
     ]
 }

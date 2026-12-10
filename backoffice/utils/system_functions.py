@@ -1,16 +1,19 @@
+import sys
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from sqlalchemy import update
-from model_stock import Stock
-from model_branch import Branch
-from model_user import User
 from email_validator import validate_email as validate, EmailNotValidError
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker, Session
 from pathlib import Path
+from models.model_stock import Stock
+from models.model_branch import Branch
+from models.model_user import User
 
+PARENT_DIR = Path(__file__).resolve().parent.parent
+sys.path.append(str(PARENT_DIR))
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_PATH = BASE_DIR / "inventory.db"
+DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
 ROLES = {"commoner", "noble"}
 ADMIN = "noble"
 ph = PasswordHasher()
@@ -130,14 +133,14 @@ def adjust_stock(product_id, branch_id, delta, quantity):
 	"""
 	# This could be enum?
 	options = ["add", "reduce", "set"]
-	
+	print(quantity)
 	if delta not in options:
 		print("Please choose add, reduce, or set.")
 		return
 	if quantity < 0:
 		print("Quantity change cannot be negative.")
 		return
-	if delta == "reduce" or delta == "add" and quantity == 0:
+	if (delta == "reduce" or delta == "add") and quantity == 0:
 		print("Quantity change cannot be 0.")
 		return
 	
