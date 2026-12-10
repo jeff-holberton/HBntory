@@ -5,12 +5,11 @@ from sqlalchemy.orm import Session
 from model_branch import Branch, Base
 from model_stock import Stock, Base
 from model_user import User, Base
+from utils.generate_stock_data import generate_stock
 
 
 with open("users.json", "r") as file:
     users_data = json.load(file)
-with open("stock.json", "r") as file:
-    stock_data = json.load(file)
 with open("branches.json", "r") as file:
     branches_data = json.load(file)
 
@@ -30,6 +29,13 @@ with Session(engine) as session:
 
     session.add_all(users)
 
+    session.commit()
+
+generate_stock()
+with open("stock.json", "r") as file:
+    stock_data = json.load(file)
+
+with Session(engine) as session:
     stock = []
     for product in stock_data["stock"]:
         stock.append(Stock(branch_id=product["branch_id"], product_id=product["product_id"], available_quantity=product["available_quantity"]))

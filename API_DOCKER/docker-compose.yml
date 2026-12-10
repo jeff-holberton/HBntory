@@ -6,5 +6,5 @@ services:
       HBN_PRODUCTS_PORT: "5001"
       HBN_PRODUCTS_LATENCY_MS: "0"
     ports:
-      - "5001:5000"
+      - "5001:5001"
     restart: unless-stopped
