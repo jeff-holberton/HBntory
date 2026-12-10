@@ -18,6 +18,8 @@ def format_products_table(products_json: str) -> str:
     if isinstance(data, dict):
         data = [data]
 
+    data = sorted(data, key=lambda p: p["id"])
+
     columns = ["id", "sku", "name", "category", "brand", "unit_price"]
 
     lines = [
