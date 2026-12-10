@@ -1,31 +1,26 @@
-from dotenv import load_dotenv
-load_dotenv()
-
-from ai_service.input_agent import input_agent
 
 import sys
 import asyncio
 
-from google.adk.runners import InMemoryRunner
-from google.genai import types
+from ai_service.run_agents import run_agents
+
+from litellm.exceptions import RateLimitError
+
+import logging
+import litellm
+
+litellm.suppress_debug_info = True
+logging.getLogger("LiteLLM").setLevel(logging.CRITICAL)
+logging.getLogger("google_adk").setLevel(logging.CRITICAL)
 
 
-async def main(topic: str) -> None:
-    runner = InMemoryRunner(agent=input_agent, app_name="input_agent")
-    session = await runner.session_service.create_session(
-        app_name="input_agent", user_id="user"
-    )
-    message = types.Content(role="user", parts=[types.Part(text=topic)])
-
-    async for event in runner.run_async(
-        user_id="user", session_id=session.id, new_message=message
-    ):
-        if event.is_final_response() and event.content:
-            text = event.content.parts[0].text or ""
-            print(text)
-
+def main(topic: str) -> None:
+    try:
+        print(asyncio.run(run_agents(topic)))
+    except RateLimitError:
+        print("Groq rate limit reached. Wait a minute and try again.")
 
 
 if __name__ == "__main__":
     topic = " ".join(sys.argv[1:]) or input("Enter a topic: ")
-    asyncio.run(main(topic))
+    main(topic)

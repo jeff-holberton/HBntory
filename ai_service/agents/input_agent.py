@@ -1,5 +1,8 @@
+"""Builds an agent that will determine what the user wants via input """
+
 
 import os
+
 
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
@@ -7,9 +10,11 @@ from google.adk.models.lite_llm import LiteLlm
 from google.adk.agents import LlmAgent
 
 
-
 input_agent = LlmAgent(
-    model=LiteLlm(model="groq/openai/gpt-oss-120b"),
+    model=LiteLlm(
+        model="groq/openai/gpt-oss-120b",
+        extra_body={"reasoning_effort": "low"}
+        ),
     name="input_agent",
     instruction=(
         "You are an user request/input interpreter "
@@ -18,8 +23,8 @@ input_agent = LlmAgent(
         "The available tools are: "
         "get_product: which will get a single product by product_id or product_name from the database "
         "list_products: which will get every product from the database "
-        "Reply with only the sentence. Do not explain your choice. "
         "If the input is a product name, category, or id, use get_product. "
         "Use list_products only when the user asks for everything. "
     ),
+    
 )
