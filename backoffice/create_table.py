@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from model_branch import Branch, Base
 from model_stock import Stock, Base
 from model_user import User, Base
+import system_functions
 
 
 with open("users.json", "r") as file:
@@ -27,7 +28,7 @@ with Session(engine) as session:
     users = []
     for user in users_data["users"]:
         users.append(User(name=user["name"], email=user["email"], pwd_hash=user["pwd_hash"], role=user["role"], branch_id=user["branch_id"]))
-
+        
     session.add_all(users)
 
     stock = []

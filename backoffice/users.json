@@ -17,7 +17,7 @@
         {
             "name": "Felix Harding",
             "email": "swedishroyalty@king.org",
-            "pwd_hash": "Chris@King.org",
+            "pwd_hash": "hash_function(argv)3",
             "role": "noble",
             "branch_id": 1
         },
