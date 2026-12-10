@@ -1,20 +1,29 @@
+"""Runs agents in succession"""
+
+
 from dotenv import load_dotenv
 load_dotenv()
+
 
 from ai_service.agents.input_agent import input_agent
 from ai_service.agents.output_agent import create_output_agent
 from ai_service.agents.requests_agent import create_requests_agent
 from ai_service.tools.format_product_table import format_products_table
 
+
 import json
+
 
 import sys
 import asyncio
 
+
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
+
 async def run_agents(topic: str) -> None:
+    """Runs agents in succession, passing along outputs, returning a string"""
     #Input Agent
     input_text = ""
     input_runner = InMemoryRunner(agent=input_agent, app_name="input_agent")
@@ -80,6 +89,7 @@ async def run_agents(topic: str) -> None:
 
 
 def get_text(event) -> str:
+    """Grabs only text from an AI output"""
     return "".join(
         p.text for p in event.content.parts
         if p.text and not getattr(p, "thought", False)
