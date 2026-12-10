@@ -7,15 +7,18 @@ from model_stock import Stock, Base
 from model_user import User, Base
 import system_functions
 from utils.generate_stock_data import generate_stock
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_PATH = BASE_DIR / "inventory.db"
 
-with open("users.json", "r") as file:
+with open(BASE_DIR / "users.json", "r") as file:
     users_data = json.load(file)
-with open("branches.json", "r") as file:
+with open(BASE_DIR / "branches.json", "r") as file:
     branches_data = json.load(file)
 
 
-engine = create_engine("sqlite:///inventory.db")
+engine = create_engine(f"sqlite:///{DATABASE_PATH}")
 Base.metadata.create_all(engine)
 
 with Session(engine) as session:
@@ -33,7 +36,7 @@ with Session(engine) as session:
     session.commit()
 
 generate_stock()
-with open("stock.json", "r") as file:
+with open(BASE_DIR / "stock.json", "r") as file:
     stock_data = json.load(file)
 
 with Session(engine) as session:
