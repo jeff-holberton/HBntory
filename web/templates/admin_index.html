@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Users</h1>
+    <div class="toolbar">
+  		<button type="button" id="open-dialog">New user</button>
+  		<input type="search" id="search" placeholder="Search users">
+	</div>
+
+	<dialog id="user-dialog">
+	<form id="user-form">
+		<h2>New user</h2>
+		<input name="branch_id" type="number" min="1" placeholder="Branch ID" required>
+		<input name="name" placeholder="Name" required>
+		<input name="email" type="email" placeholder="Email" required>
+		<input name="role" placeholder="Role" required>
+		<p id="form-error"></p>
+		<div class="actions">
+		<button type="button" id="cancel" class="secondary">Cancel</button>
+		<button type="submit">Confirm</button>
+		</div>
+	</form>
+	</dialog>
+    <p id="status"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="table-head"></tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
