@@ -9,6 +9,10 @@ from sqlalchemy.orm import sessionmaker
 
 ph = PasswordHasher()
 
+ROLES = {"commoner", "noble"}
+ADMIN = "noble"
+
+
 def create_user(user_name, password, email, role, branch):
 	hash = ph.hash(password)
 	
