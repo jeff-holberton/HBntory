@@ -6,6 +6,7 @@ from model_branch import Branch
 from model_user import User
 from sqlalchemy import (create_engine)
 from sqlalchemy.orm import sessionmaker
+from email_validator import validate_email as validate, EmailNotValidError
 
 ph = PasswordHasher()
 
@@ -13,13 +14,65 @@ ROLES = {"commoner", "noble"}
 ADMIN = "noble"
 
 
-def create_user(user_name, password, email, role, branch):
-	hash = ph.hash(password)
+def user_info(user):
+    return {
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "role": user.role,
+        "branch_id": user.branch_id,
+    }
+
+
+def create_user(session, user_name, password, email, role, branch):
+	email = email.strip().lower()
+ 
+	validate_branch(session, branch)
+	validate_email(session, email)
+	validate_password(password)
+	validate_role(role)
 	
-	pass
+ 
+	email = email.strip().lower()
+	user = User(name=user_name, email=email, pwd_hash=ph.hash(password),
+                role=role, branch_id=branch)
+	session.add(user)
+	return user
 
 
-def update_user(id, name=None, email=None, role=None, branch=None):
+def validate_password(password):
+    checks = [
+		len(password) >= 12,
+		any(char.islower() for char in password),
+		any(char.isupper() for char in password),
+		any(char.isdigit() for char in password),
+		not any(char.isspace() for char in password)
+	]
+    if not all(checks):
+        return "password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces" 
+
+
+def validate_email(session, email, skip_id=None):
+	try:
+		validate(email, check_deliverability=False)
+	except EmailNotValidError as e:
+		return str(e)
+	compare = session.query(User).filter_by(email=email).first()
+	if compare is not None and compare.id != skip_id:
+		raise ValueError("email already in use")
+
+
+def validate_role(role):
+	if role not in ROLES:
+		raise ValueError("Role invalid, has to be exactly \"commoner\" or \"noble\"")
+
+
+def validate_branch(session, branch_id):
+	if session.get(Branch, branch_id) is None:
+		raise ValueError("branch does not exist")
+
+
+def update_user(session, id, name=None, email=None, role=None, branch=None):
 	pass
 
 
