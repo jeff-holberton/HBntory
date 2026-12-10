@@ -4,12 +4,15 @@ from sqlalchemy import update
 from model_stock import Stock
 from model_branch import Branch
 from model_user import User
-from sqlalchemy import (create_engine)
-from sqlalchemy.orm import sessionmaker
 from email_validator import validate_email as validate, EmailNotValidError
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import sessionmaker, Session
+from pathlib import Path
 
 ph = PasswordHasher()
 
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_PATH = BASE_DIR / "inventory.db"
 ROLES = {"commoner", "noble"}
 ADMIN = "noble"
 
@@ -76,50 +79,87 @@ def update_user(session, id, name=None, email=None, role=None, branch=None):
 	pass
 
 
-def add_stock(product_id, branch_id, quantity):
-	pass
+def list_users():
+	# CHECK FOR ADMIN PRIVILEGE
 
+	engine = create_engine(f"sqlite:///{DATABASE_PATH}")
+	
+	with Session(engine) as session:
+		query = select(User)
 
-def reduce_stock(product_id, branch_id, reduction):
-	if reduction < 0:
-		print("quantity sold cannot be negative")
+		users = session.scalars(query).all()
+
+	return users
+
+def adjust_stock(product_id, branch_id, delta, quantity):
+	# This could be enum?
+	options = ["add", "reduce", "set"]
+	
+	if delta not in options:
+		print("Please choose add, reduce, or set.")
 		return
-	engine = create_engine("sqlite:///inventory.db")
+	if quantity < 0:
+		print("Quantity change cannot be negative.")
+		return
+	if delta == "reduce" or delta == "add" and quantity == 0:
+		print("Quantity change cannot be 0.")
+		return
+	
+	engine = create_engine(f"sqlite:///{DATABASE_PATH}")
 
 	Session = sessionmaker(bind=engine)
 	session = Session()
+
+	# Find branch
 	branch = session.query(
 		Branch).where(Branch.id == branch_id).first()
  
-	if branch == None:
-		print("u a dumb B that aint a real B")
+	# Check if branch exists
+	if not valid_branch(branch):
 		return
-	"""another check if the product id is valid"""
- 
+
+	# Find product at branch
 	product = session.query(
 		Stock).where(
 		Stock.product_id == product_id, Stock.branch_id == branch_id).order_by(
 		Stock.product_id).first()
 
-	# Check that this doesnt go below 0?!?!
-	if product.available_quantity - reduction < 0:
-		print("Stock cannot be reduced below 0.")
-		print(f"Stock available: {product.available_quantity}")
-		print(f"Product sold: {reduction}")
+	# Check if product exists at branch
+	if not valid_product(product):
+		return
+	
+	if delta == "add":
+		product.available_quantity = product.available_quantity + quantity
+	elif delta == "set":
+		product.available_quantity = quantity
+	elif delta == "reduce":
+		# Check that this doesnt go below 0
+		if product.available_quantity - quantity < 0:
+			print("Stock cannot be reduced below 0.")
+			print(f"Stock available: {product.available_quantity}")
+			print(f"Product sold: {quantity}")
+		else:
+			product.available_quantity = product.available_quantity - quantity
 	else:
-		product.available_quantity = product.available_quantity - reduction
-		session.commit()
+		print("Please choose a valid action")
+		return
 
+	session.commit()
 	session.close()
+	
 
+def valid_branch(branch):
+	if branch == None:
+		print("Branch does not exist")
+		return False
+	return True
 
-def set_stock(product_id, branch_id, quantity):
-	pass
-
-
-def adjust_stock(product_id, branch_id, delta):
-	pass
-
+def valid_product(product):
+	if product == None:
+		print("Product does not exist")
+		return False
+	return True
+		
 
 if __name__ == "__main__":
 	adjust_stock("root", "root", "inventory.db", 1, 1, 6)
