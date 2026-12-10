@@ -1,0 +1,12 @@
+{
+    "branches": [
+        {
+            "location": "Sydney",
+            "address": "road 1"
+        },
+        {
+            "location": "Melbourne",
+            "address": "road 2"
+        }
+    ]
+}

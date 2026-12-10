@@ -8,7 +8,7 @@ from model_branch import Branch
 from sqlalchemy import (create_engine)
 from sqlalchemy.orm import sessionmaker
 
-def stock_sold(username, privilege, database, product_id, branch_id, product_sold):
+def stock_sold(product_id, branch_id, product_sold):
 	if product_sold < 0:
 		print("quantity sold cannot be negative")
 		return
@@ -29,8 +29,6 @@ def stock_sold(username, privilege, database, product_id, branch_id, product_sol
 		Stock.product_id == product_id, Stock.branch_id == branch_id).order_by(
 		Stock.product_id).first()
 
-	 
-
 	# Check that this doesnt go below 0?!?!
 	if product.available_quantity - product_sold < 0:
 		print("Stock cannot be reduced below 0.")
@@ -43,4 +41,4 @@ def stock_sold(username, privilege, database, product_id, branch_id, product_sol
 	session.close()
 
 if __name__ == "__main__":
-	stock_sold("root", "root", "inventory.db", 1, 6, 6)
+	stock_sold("root", "root", "inventory.db", 1, 1, 6)

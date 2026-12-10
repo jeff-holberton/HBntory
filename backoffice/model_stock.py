@@ -20,5 +20,5 @@ class Stock(Base):
 
     product_id = Column(Integer, primary_key=True)
     branch_id = Column(Integer, ForeignKey("branches.id"), primary_key=True)
-    available_quantity = Column(Integer, nullable=False)
+    available_quantity = Column(Integer, default=0, nullable=False)
 

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</head>
+<body>
+  <main class="chat">
+    <h1>Inventory Assistant</h1>
+
+    <!-- chat.js will add each message in here -->
+    <div id="messages"></div>
+
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="Ask about a product..."
+             autocomplete="off" required>
+      <button type="submit">Send</button>
+    </form>
+  </main>
+</body>
+</html>
