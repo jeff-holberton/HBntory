@@ -1,11 +1,13 @@
+"""Builds an agent that will determine what the user wants via input """
+
 
 import os
+
 
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.agents import LlmAgent
-
 
 
 input_agent = LlmAgent(
