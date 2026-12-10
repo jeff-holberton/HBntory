@@ -12,8 +12,11 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 from model_branch import Branch
 
 def generate_stock():
+
+    PARENT_DIR = Path(__file__).resolve().parent.parent
+    DB_PATH = PARENT_DIR / "inventory.db"
+    JSON_PATH = PARENT_DIR / "stock.json"
     url = "http://localhost:5001/api/v1/products"
-    db_path = Path(__file__).resolve().parent.parent / "inventory.db"
 
     # database = "../inventory.db"
 
@@ -22,7 +25,7 @@ def generate_stock():
     data = response.json()
 
     # Getting branch id data
-    engine = create_engine(f"sqlite:///{db_path}")
+    engine = create_engine(f"sqlite:///{DB_PATH}")
 
     with Session(engine) as session:
         branches = select(Branch.id)
@@ -46,7 +49,7 @@ def generate_stock():
     }
 
     # Writes data to json file
-    with open("stock.json", "w", encoding="utf-8") as file:
+    with open(JSON_PATH, "w", encoding="utf-8") as file:
         json.dump(sorted_stock, file, indent=4)
 
 if __name__ == "__main__":
