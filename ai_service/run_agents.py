@@ -13,7 +13,7 @@ import asyncio
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
-async def run_agents(topic: str) -> None:
+async def run_agents(topic: str) -> str:
     #Input Agent
     print("------Input Agent------")
     input_text = ""
