@@ -35,6 +35,13 @@ def get_user(session, id):
 	return session.get(User, id)
 
 
+def delete_user(session, id):
+    """deletes an existing user"""
+    user = validate_user(session, user)
+    session.delete(user)
+    session.commit()
+
+
 def create_user(session, user_name, password, email, role, branch):
 	"""Creates a new user"""
 	email = email.strip().lower()
