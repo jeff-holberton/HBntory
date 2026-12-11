@@ -8,9 +8,9 @@ from pathlib import Path
 from backoffice.models.model_stock import Stock
 from backoffice.models.model_branch import Branch
 from backoffice.models.model_user import User
-from validation import (validate_user, validate_password, 
-						validate_email, validate_role, 
-      					validate_branch)
+from backoffice.utils.validation import (validate_user, validate_password,
+						validate_email, validate_role,
+						validate_branch)
 
 PARENT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(PARENT_DIR))
@@ -135,41 +135,41 @@ def list_products(session, branch_id):
 
 
 
-def adjust_stock(product_id, branch_id, delta, quantity):
+def adjust_stock(session, product_id, branch_id, delta, quantity):
 	"""
-	checks the delta entered and performs the requsted
+	checks the delta entered and performs the requested
 	action to add, reduce or set stock level
 	"""
+
+	# Find branch
+	try:
+		validate_branch(session, branch_id)
+	except:
+		return "Invalid branch", 0, 404
+	# Find product at branch
+	product = session.get(Stock, (product_id, branch_id))
+	if product is None:
+		return "Product doesn't exist at this branch", 0, 404
+
 	# This could be enum?
+	error = ""
+	error_code = 0
+	new = product.available_quantity
 	options = ["add", "reduce", "set"]
 	print(quantity)
 	if delta not in options:
-		print("Please choose add, reduce, or set.")
-		return
+		error = "Please choose add, reduce, or set."
+		error_code = 400
+		return error, new, error_code
 	if quantity < 0:
-		print("Quantity change cannot be negative.")
-		return
+		error = "Quantity change cannot be negative."
+		error_code = 400
+		return error, new, error_code
 	if (delta == "reduce" or delta == "add") and quantity == 0:
-		print("Quantity change cannot be 0.")
-		return
-
-	engine = create_engine(f"sqlite:///{DATABASE_PATH}")
-
-	Session = sessionmaker(bind=engine)
-	session = Session()
-
-	# Find branch
-	validate_branch(session, branch_id)
-	# Find product at branch
-	product = session.query(
-		Stock).where(
-		Stock.product_id == product_id, Stock.branch_id == branch_id).order_by(
-		Stock.product_id).first()
-
-	# Check if product exists at branch
-	if not validate_product(session, product):
-		return
-
+		error = "Quantity change cannot be 0."
+		error_code = 400
+		return error, new, error_code
+	
 	if delta == "add":
 		product.available_quantity = product.available_quantity + quantity
 	elif delta == "set":
@@ -177,17 +177,19 @@ def adjust_stock(product_id, branch_id, delta, quantity):
 	elif delta == "reduce":
 		# Check that this doesnt go below 0
 		if product.available_quantity - quantity < 0:
-			print("Stock cannot be reduced below 0.")
-			print(f"Stock available: {product.available_quantity}")
-			print(f"Product sold: {quantity}")
+			error = f"""Stock cannot be reduced below 0.
+			Stock available: {product.available_quantity}
+			Product sold: {quantity}"""
+			error_code = 400
+			return error, new, error_code
 		else:
 			product.available_quantity = product.available_quantity - quantity
 	else:
-		print("Please choose a valid action")
-		return
-
+		error = "Please choose a valid action"
+		return error, new, error_code
+	new = product.available_quantity
 	session.commit()
-	session.close()
+	return error, new, error_code
 
 
 def validate_product(session, product):

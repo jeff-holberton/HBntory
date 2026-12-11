@@ -1,7 +1,7 @@
 from flask import Flask, render_template, jsonify, request
 from ai_service.run_agents import run_agents
 import asyncio
-from backoffice.utils.system_functions import list_users, create_user, list_products
+from backoffice.utils.system_functions import list_users, create_user, list_products, delete_user, adjust_stock
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
@@ -55,8 +55,34 @@ def add_user(branch_id, name, email, role):
     session.close()
 
 
-def delete_user(user_id):
-    raise NotImplementedError
+@app.route("/api/users/<int:user_id>", methods=["DELETE"])
+def api_delete_user(user_id):
+    try:
+        with start_session() as session:
+            delete_user(session, user_id)
+    except Exception:
+        app.logger.exception("Delete user failed")
+        return jsonify({"error": "Could not delete user"}), 500
+    return jsonify({"ok": True})
+
+
+@app.route("/api/products/<int:branch_id>/<int:product_id>/quantity", methods=["PATCH"])
+def api_update_quantity(branch_id, product_id):
+    data = request.get_json(silent=True) or {}
+    delta, amount = data.get("delta"), data.get("amount")
+    if delta not in ("add", "reduce", "set") or type(amount) is not int or amount < 0:
+        return jsonify({"error": "Invalid action or amount"}), 400
+
+    try:
+        with start_session() as session:
+            error, new, error_code = adjust_stock(
+                session, product_id, branch_id, delta, amount)
+        if error:
+            return jsonify({"error": error}), error_code
+    except Exception:
+        app.logger.exception("Quantity update failed")
+        return jsonify({"error": "Could not update quantity"}), 500
+    return jsonify({"quantity": new})
 
 
 @app.route("/api/users")
@@ -81,16 +107,6 @@ def api_add_user():
         app.logger.exception("Add user failed")
         return jsonify({"error": "Could not add user"}), 500
     return jsonify({"ok": True}), 201
-
-
-@app.route("/api/users/<int:user_id>", methods=["DELETE"])
-def api_delete_user(user_id):
-    try:
-        delete_user(user_id)
-    except Exception:
-        app.logger.exception("Delete user failed")
-        return jsonify({"error": "Could not delete user"}), 500
-    return jsonify({"ok": True})
 
 def startApp():
 	app.run(debug=True, port=8005)

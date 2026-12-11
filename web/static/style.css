@@ -187,3 +187,24 @@ dialog::backdrop { background: rgb(0 0 0 / 60%); }
 .actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 button.secondary { background: var(--surface); }
+
+#qty-form { display: flex; flex-direction: column; gap: 12px; }
+#qty-form h2 { margin: 0; }
+#qty-form input[type="number"] { padding: 10px; font: inherit; }
+td button { padding: 2px 8px; }
+
+.segmented { display: flex; gap: 8px; }
+.segmented label { flex: 1; cursor: pointer; }
+.segmented input { position: absolute; opacity: 0; }
+.segmented span {
+  display: block;
+  padding: 8px;
+  text-align: center;
+  font-weight: 600;
+  background: var(--border);
+  border-radius: 10px;
+}
+.segmented input:checked + span { background: var(--accent); color: white; }
+.segmented input:focus-visible + span { outline: 2px solid white; }
+
+#success-dialog { text-align: center; font-weight: 600; border-color: #22c55e; }

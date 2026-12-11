@@ -12,6 +12,7 @@
     <h1>Products</h1>
     <div class="toolbar">
   		<button type="button" id="refresh">Refresh</button>
+      <button type="button" id="edit-toggle">Edit quantities</button>
   		<input type="search" id="search" placeholder="Search, e.g. computer">
 	</div>
     <p id="status">Loading...</p>
@@ -21,6 +22,26 @@
         <tbody id="table-body"></tbody>
       </table>
     </div>
+    <dialog id="qty-dialog">
+      <form id="qty-form">
+        <h2 id="qty-title"></h2>
+        <div class="segmented">
+          <label><input type="radio" name="delta" value="add" checked><span>Add</span></label>
+          <label><input type="radio" name="delta" value="reduce"><span>Reduce</span></label>
+          <label><input type="radio" name="delta" value="set"><span>Set</span></label>
+        </div>
+        <input type="number" name="amount" min="0" step="1" required placeholder="Amount">
+        <p id="qty-preview"></p>
+        <div class="actions">
+          <button type="button" id="qty-cancel" class="secondary">Cancel</button>
+          <button type="submit" id="qty-confirm">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="success-dialog">
+      <p id="success-message"></p>
+    </dialog>
   </main>
 </body>
 </html>
