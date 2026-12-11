@@ -127,7 +127,7 @@ def list_users(session):
 	user_list = []
 
 	for user in users:
-		user_dict = {        
+		user_dict = {
 			"id": user.id,
 			"name": user.name,
 			"email": user.email,
