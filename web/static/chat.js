@@ -33,7 +33,7 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
-    pending.textContent = data.reply;   // replace "Thinking..."
+    pending.innerHTML = data.reply;   // replace "Thinking..."
   } catch (error) {
     console.error(error);
     pending.textContent = "Sorry, something went wrong.";
