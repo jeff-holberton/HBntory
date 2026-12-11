@@ -8,7 +8,7 @@ from pathlib import Path
 from backoffice.models.model_stock import Stock
 from backoffice.models.model_branch import Branch
 from backoffice.models.model_user import User
-from validation import (validate_user, validate_password, 
+from backoffice.utils.validation import (validate_user, validate_password, 
 						validate_email, validate_role, 
       					validate_branch)
 
@@ -102,19 +102,23 @@ def list_users(session):
 	return user_list
 
 def list_products(session, branch_id):
-	"""Returns all product at user's branch"""
-	try:
-		validate_branch(session, branch_id)
-	except ValueError:
-		return
+	"""Returns all product at user's branch or all branches"""
+	if branch_id != 0 and session.get(Branch, branch_id) is None:
+		raise ValueError("Branch not found")
 
 	# add validation that user belongs to branch
 	
 	# Getting stock id and available quantity from database
-	query = select(
-		Stock.product_id, Stock.branch_id, Stock.available_quantity).where(
-		Stock.branch_id == branch_id)
-	stock = session.execute(query).all()
+	if branch_id == 0:
+		query = select(
+			Stock.product_id, Stock.branch_id, Stock.available_quantity)
+		stock = session.execute(query).all()
+	else:
+		query = select(
+			Stock.product_id, Stock.branch_id, Stock.available_quantity).where(
+			Stock.branch_id == branch_id)
+		stock = session.execute(query).all()
+
 
 	# Getting product details from API
 	url = "http://localhost:5001/api/v1/products"
@@ -128,7 +132,7 @@ def list_products(session, branch_id):
 				stock_dict = product
 				stock_dict["available_quantity"] = item[2]
 				stock_dict["branch_id"] = item[1]
-				stock_list.append(stock_dict)
+				stock_list.append({**product, "available_quantity": item[2], "branch_id": item[1]})
 
 	return stock_list
 
