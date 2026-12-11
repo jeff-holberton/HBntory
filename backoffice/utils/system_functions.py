@@ -1,4 +1,6 @@
 import sys
+import json
+import requests
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from sqlalchemy import update
@@ -137,6 +139,39 @@ def list_users(session):
 		user_list.append(user_dict)
 
 	return user_list
+
+def list_products(session, user, branch_id):
+	"""Returns all product at user's branch"""
+	try:
+		validate_branch(session, branch_id)
+	except ValueError:
+		return
+
+	# add validation that user belongs to branch
+	
+	# Getting stock id and available quantity from database
+	query = select(
+		Stock.product_id, Stock.branch_id, Stock.available_quantity).where(
+		Stock.branch_id == branch_id)
+	stock = session.execute(query).all()
+
+	# Getting product details from API
+	url = "http://localhost:5001/api/v1/products"
+	response = requests.get(url)
+	data = response.json()
+
+	stock_list = []
+	for product in data["results"]:
+		for item in stock:
+			if product["id"] == item[0]:
+				stock_dict = product
+				stock_dict["available_quantity"] = item[2]
+				stock_dict["branch_id"] = item[1]
+				stock_list.append(stock_dict)
+
+	return stock_list
+
+
 
 
 def adjust_stock(product_id, branch_id, delta, quantity):
