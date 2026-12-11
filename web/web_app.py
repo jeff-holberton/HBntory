@@ -1,20 +1,18 @@
 from flask import Flask, render_template, jsonify, request
 from ai_service.run_agents import run_agents
 import asyncio
+from backoffice.utils.system_functions import list_users, create_user, list_products
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+
 
 app = Flask(__name__)
+DATABASE_PATH = "backoffice/data/inventory.db"
 
+def start_session():
+    engine = create_engine(f"sqlite:///{DATABASE_PATH}")
+    return Session(engine)
 
-def get_products():
-    # TODO: call your database / products API here.
-    # It must return a list of dictionaries like your JSON example.
-    return [
-        {"id": 35, "sku": "HB-PRN-1501", "name": "Label Printer",
-         "category": "Operations", "unit_price": 119.99,
-         "tags": ["printer", "labels"]},
-        {"id": 2, "sku": "TEST-002", "name": "Desktop Computer",
-         "category": "IT", "unit_price": 899, "tags": ["computer"]},
-    ]
 
 @app.route("/")
 def index():
@@ -43,18 +41,18 @@ def user():
 def admin():
 	return render_template("admin_index.html")
 
-@app.route("/api/products")
-def api_products():
-	return jsonify(get_products())
-
-# TODO: replace these three stubs with imports of your team's functions
-def list_users():
-    return [{"id": 1, "branch_id": 2, "name": "Test User",
-             "email": "test@example.com", "role": "staff"}]
+@app.route("/api/products/<branch_id>")
+def api_products(branch_id):
+    session = start_session()
+    products = list_products(session, branch_id)
+    session.close()
+    return jsonify(products)
 
 
 def add_user(branch_id, name, email, role):
-    raise NotImplementedError
+    session = start_session()
+    create_user(session, branch_id, name, email, role)
+    session.close()
 
 
 def delete_user(user_id):
@@ -63,7 +61,10 @@ def delete_user(user_id):
 
 @app.route("/api/users")
 def api_list_users():
-    return jsonify(list_users())
+    session = start_session()
+    users = list_users(session)
+    session.close()
+    return jsonify(users)
 
 
 @app.route("/api/users", methods=["POST"])
