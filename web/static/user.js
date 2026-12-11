@@ -1,12 +1,13 @@
 const COLUMNS = ["id", "sku", "name", "description", "category", "brand",
   "supplier_id", "supplier_name", "unit_price", "currency",
-  "discontinued", "weight_kg", "tags", "updated_at"];
+  "discontinued", "weight_kg", "tags", "updated_at", "available_quantity", "branch_id"];
 
 const head = document.getElementById("table-head");
 const body = document.getElementById("table-body");
 const search = document.getElementById("search");
 const statusText = document.getElementById("status");
 const refresh = document.getElementById("refresh");
+const user_branch_id = 1
 
 let products = [];
 let sortColumn = "id";
@@ -58,7 +59,7 @@ async function loadProducts() {
   refresh.disabled = true;
   statusText.textContent = "Loading...";
   try {
-    const response = await fetch("/api/products");
+    const response = await fetch(`/api/products/${user_branch_id}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     products = await response.json();
     render();

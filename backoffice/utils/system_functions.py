@@ -8,9 +8,9 @@ from email_validator import validate_email as validate, EmailNotValidError
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker, Session
 from pathlib import Path
-from models.model_stock import Stock
-from models.model_branch import Branch
-from models.model_user import User
+from backoffice.models.model_stock import Stock
+from backoffice.models.model_branch import Branch
+from backoffice.models.model_user import User
 
 PARENT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(PARENT_DIR))
@@ -44,7 +44,7 @@ def delete_user(session, id):
     session.commit()
 
 
-def create_user(session, user_name, password, email, role, branch):
+def create_user(session, branch, user_name, email, role, password="1Qasdadsasd"):
 	"""Creates a new user"""
 	email = email.strip().lower()
 
@@ -147,7 +147,7 @@ def list_users(session):
 
 	return user_list
 
-def list_products(session, user, branch_id):
+def list_products(session, branch_id):
 	"""Returns all product at user's branch"""
 	try:
 		validate_branch(session, branch_id)
