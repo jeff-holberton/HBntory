@@ -12,17 +12,14 @@ from ai_service.tools.format_product_table import format_products_table
 
 
 import json
-
-
-import sys
-import asyncio
+from html import escape
 
 
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
 
-async def run_agents(topic: str) -> None:
+async def run_agents(topic: str) -> str:
     """Runs agents in succession, passing along outputs, returning a string"""
     #Input Agent
     input_text = ""
@@ -79,7 +76,7 @@ async def run_agents(topic: str) -> None:
             if event.is_final_response() and event.content:
                 text = get_text(event)
                 if text:
-                    return text
+                    return escape(text)
                 
     elif tool_name == "list_products":
         data = tool_response["structuredContent"]["result"]
@@ -87,6 +84,7 @@ async def run_agents(topic: str) -> None:
             data = json.loads(data)
         return format_products_table(data)
 
+    return "Sorry, I couldn't find that product."
 
 def get_text(event) -> str:
     """Grabs only text from an AI output"""
