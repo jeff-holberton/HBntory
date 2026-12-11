@@ -24,7 +24,7 @@ body {
 .chat {
   display: flex;
   flex-direction: column;
-  max-width: 760px;
+  max-width: 75vw;
   height: 100dvh;
   margin: 0 auto;
   padding: 0 16px 20px;
@@ -71,7 +71,14 @@ h1 {
   align-self: stretch;
   padding-left: 14px;
   border-left: 3px solid var(--accent);
+  max-width: 760px;
+  overflow-wrap: anywhere;
 }
+
+.message.agent:has(.table-wrap) {
+   max-width: none; 
+   width: max-content;
+  }
 
 #chat-form {
   display: flex;
@@ -148,6 +155,19 @@ th, td {
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
+
+.product-table { width: auto; }
+
+.product-table th,
+.product-table td {
+    white-space: nowrap;
+    text-align: center;
+  }
+
+.table-wrap { overflow-x: visible }
+
+.product-table th:nth-child(n+6),
+.product-table td:nth-child(n+6) { text-align: center; }
 
 th {
   cursor: pointer;

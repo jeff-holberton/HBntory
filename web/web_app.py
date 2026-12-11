@@ -41,7 +41,8 @@ def user():
 def admin():
 	return render_template("admin_index.html")
 
-@app.route("/api/products/<branch_id>")
+@app.route("/api/products", defaults={"branch_id": 0})
+@app.route("/api/products/<int:branch_id>")
 def api_products(branch_id):
     session = start_session()
     products = list_products(session, branch_id)

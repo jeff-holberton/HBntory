@@ -9,7 +9,7 @@ def format_products_table(data: list[dict] | dict) -> str:
         data = [data]
 
     data = sorted(data, key=lambda p: p["id"])
-    columns = ["id", "sku", "name", "category", "brand", "unit_price"]
+    columns = ["id", "sku", "name", "category", "brand", "unit_price", "available_quantity", "branch_id"]
     
     lines = []
     
