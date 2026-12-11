@@ -37,7 +37,7 @@ async def run_agents(topic: str) -> None:
     ):
         if event.is_final_response() and event.content:
             input_text = event.content.parts[0].text or ""
-
+    
     #Requests Agent
     requests_agent = create_requests_agent(input_text)
     requests_runner = InMemoryRunner(agent=requests_agent, app_name="requests_agent")
@@ -48,44 +48,44 @@ async def run_agents(topic: str) -> None:
     requests_message = types.Content(role="user", parts=[types.Part(text=input_text)])
     
     request_result = ""
+    tool_name = None
+    tool_response = None
+
     async for event in requests_runner.run_async(
         user_id="user", session_id=session.id, new_message=requests_message
     ):
         for resp in event.get_function_responses():
-            request_result = json.dumps(resp.response)
+            print("function resp: %s", resp.name, flush=True)
+            tool_name = resp.name
+            tool_response = resp.response
+
+    print("tool called:", tool_name, flush=True)
 
     #Output Agent
-    output_agent = create_output_agent(request_result)
-    output_runner = InMemoryRunner(agent=output_agent, app_name="output_agent")
-    session = await output_runner.session_service.create_session(
-        app_name="output_agent", user_id="user"
-    )
+    if tool_name == "get_product":
+        request_result = json.dumps(tool_response)
+        output_agent = create_output_agent(request_result)
+        output_runner = InMemoryRunner(agent=output_agent, app_name="output_agent")
+        session = await output_runner.session_service.create_session(
+            app_name="output_agent", user_id="user"
+        )
 
-    """
-    output_message = types.Content(role="user", parts=[types.Part(text=request_result)])
+        output_message = types.Content(role="user", parts=[types.Part(text=request_result)])
 
-    output_result = ""
-    async for event in output_runner.run_async(
-        user_id="user", session_id=session.id, new_message=output_message
-    ):
-        if event.is_final_response() and event.content:
-            text = get_text(event)
-            if text:
-                output_result = text
-    """
-    data = json.loads(request_result)
-
-    if isinstance(data, dict):
-        if "result" in data:
-            data = data["result"]
-        elif "content" in data:
-            data = data["content"][0]["text"]
+        output_result = ""
+        async for event in output_runner.run_async(
+            user_id="user", session_id=session.id, new_message=output_message
+        ):
+            if event.is_final_response() and event.content:
+                text = get_text(event)
+                if text:
+                    return text
+                
+    elif tool_name == "list_products":
+        data = tool_response["structuredContent"]["result"]
         if isinstance(data, str):
             data = json.loads(data)
-        if isinstance(data, dict) and "items" in data:
-            data = data["items"]
-
-    return format_products_table(json.dumps(data))
+        return format_products_table(data)
 
 
 def get_text(event) -> str:

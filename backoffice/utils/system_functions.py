@@ -123,7 +123,20 @@ def list_users(session):
 	"""Returns all users"""
 	query = select(User)
 	users = session.scalars(query).all()
-	return users
+
+	user_list = []
+
+	for user in users:
+		user_dict = {        
+			"id": user.id,
+			"name": user.name,
+			"email": user.email,
+			"role": user.role,
+			"branch_id": user.branch_id
+		}
+		user_list.append(user_dict)
+
+	return user_list
 
 
 def adjust_stock(product_id, branch_id, delta, quantity):
@@ -184,7 +197,7 @@ def adjust_stock(product_id, branch_id, delta, quantity):
 def validate_product(session, product):
 	"""Checks that the prodcut id is valid"""
 	if session.get(Stock, product) is None:
-		raise ValueError("product doest not exist, consult stock list for valid product ids")
+		raise ValueError("Product does not exist, consult stock list for valid product ids")
 	return True
 
 
