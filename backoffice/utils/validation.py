@@ -1,6 +1,6 @@
 from email_validator import validate_email as validate, EmailNotValidError
-from models.model_branch import Branch
-from models.model_user import User
+from backoffice.models.model_branch import Branch
+from backoffice.models.model_user import User
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
