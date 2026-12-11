@@ -28,8 +28,8 @@ def user_info(user):
 		"role": user.role,
 		"branch_id": user.branch_id,
 	}
- 
- 
+
+
 def get_user(session, id):
 	"""return the user with the matching id"""
 	return session.get(User, id)
@@ -38,14 +38,14 @@ def get_user(session, id):
 def create_user(session, user_name, password, email, role, branch):
 	"""Creates a new user"""
 	email = email.strip().lower()
-	
+
 	validate_branch(session, branch)
 	validate_email(session, email)
 	validate_password(password)
 	validate_role(role)
-	
+
 	user = User(name=user_name, email=email, pwd_hash=ph.hash(password),
-				role=role, branch_id=branch)
+					role=role, branch_id=branch)
 	session.add(user)
 	session.commit()
 	return user
@@ -66,7 +66,7 @@ def update_user(session, id, name=None, email=None, password=None, role=None, br
 		user.email = email
 	if password is not None:
 		validate_password(password)
-		user.pwd_hash=(ph.hash(password))
+		user.pwd_hash = (ph.hash(password))
 	if role is not None:
 		validate_role(role)
 		user.role = role
@@ -80,7 +80,7 @@ def validate_user(session, user):
 	if user is None:
 		raise ValueError("user does not exist")
 	else:
-		return user 
+		return user
 
 
 def validate_password(password):
@@ -93,7 +93,7 @@ def validate_password(password):
 		not any(char.isspace() for char in password)
 	]
 	if not all(checks):
-		return "password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces" 
+		return "password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces"
 
 
 def validate_email(session, email, skip_id=None):
@@ -128,7 +128,7 @@ def list_users(session):
 
 def adjust_stock(product_id, branch_id, delta, quantity):
 	"""
-	checks the delta entered and performs the requsted 
+	checks the delta entered and performs the requsted
 	action to add, reduce or set stock level
 	"""
 	# This could be enum?
@@ -143,7 +143,7 @@ def adjust_stock(product_id, branch_id, delta, quantity):
 	if (delta == "reduce" or delta == "add") and quantity == 0:
 		print("Quantity change cannot be 0.")
 		return
-	
+
 	engine = create_engine(f"sqlite:///{DATABASE_PATH}")
 
 	Session = sessionmaker(bind=engine)
@@ -151,7 +151,6 @@ def adjust_stock(product_id, branch_id, delta, quantity):
 
 	# Find branch
 	validate_branch(session, branch_id)
- 
 	# Find product at branch
 	product = session.query(
 		Stock).where(
@@ -161,7 +160,7 @@ def adjust_stock(product_id, branch_id, delta, quantity):
 	# Check if product exists at branch
 	if not validate_product(session, product):
 		return
-	
+
 	if delta == "add":
 		product.available_quantity = product.available_quantity + quantity
 	elif delta == "set":
@@ -180,14 +179,14 @@ def adjust_stock(product_id, branch_id, delta, quantity):
 
 	session.commit()
 	session.close()
-	
+
 
 def validate_product(session, product):
 	"""Checks that the prodcut id is valid"""
 	if session.get(Stock, product) is None:
 		raise ValueError("product doest not exist, consult stock list for valid product ids")
 	return True
-		
+
 
 if __name__ == "__main__":
 	adjust_stock("root", "root", "inventory.db", 1, 1, 6)
