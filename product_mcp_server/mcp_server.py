@@ -29,20 +29,33 @@ ALL_PRODUCT_URL = "http://localhost:8005/api/products"
 def list_products(limit: int = 50) -> list[dict]:
 	"""List products with basic COLUMNS"""
 	results = make_request(ALL_PRODUCT_URL)
-	print("first item:", results[0], file=sys.stderr, flush=True)
 	slim = [{k: p.get(k) for k in COLUMNS} for p in results[:limit]]
 	return slim
 
-PRODUCT_URL = "http://localhost:5001/api/v1/products/"
+PRODUCT_URL = "http://localhost:8005/api/products"
 @mcp.tool()
 def get_product(product_id: str) -> dict:
-	"""Get one product by its numeric id. Example "product 1" means product_id="1"""
+	"""Get one product by its numeric id. Example "product 1" means product_id=1"""
 
 	
 	match = re.search(r"\d+", product_id)
 	if not match:
 		return {"error": "product_id must contain a number"}
 	return make_request(f"{PRODUCT_URL}{match.group()}")
+
+
+@mcp.tool()
+def branch_products(branch_id: int):
+	"""Get all products that are avaliable in a branch"""
+	results = make_request(f"http://localhost:8005/api/products/{branch_id}")
+	return results
+
+
+
+
+
+
+
 
 
 if __name__ == "__main__":
