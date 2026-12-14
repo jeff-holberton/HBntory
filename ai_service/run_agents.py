@@ -77,13 +77,12 @@ async def run_agents(topic: str) -> str:
                 text = get_text(event)
                 if text:
                     return escape(text)
-                
-    elif tool_name == "list_products":
+                  
+    elif tool_name == "list_products" or tool_name == "branch_products":
         data = tool_response["structuredContent"]["result"]
         if isinstance(data, str):
             data = json.loads(data)
         return format_products_table(data)
-
     return "Sorry, I couldn't find that product."
 
 def get_text(event) -> str:
