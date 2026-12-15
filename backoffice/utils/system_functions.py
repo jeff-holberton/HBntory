@@ -12,6 +12,7 @@ from backoffice.utils.validation import (validate_user, validate_password,
 						validate_email, validate_role,
 						validate_branch)
 
+
 PARENT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(PARENT_DIR))
 BASE_DIR = Path(__file__).resolve().parent

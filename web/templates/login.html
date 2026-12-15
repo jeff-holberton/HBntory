@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include "header.html" %}
+  <main class="page">
+    <h1>Login</h1>
+
+    {% if current_user.is_authenticated %}
+      <p>Logged in as {{ current_user.name }} ({{ current_user.role }}).</p>
+      <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <form id="login-form" method="post">
+        <input name="email" type="email" placeholder="Email"
+               autocomplete="username" required>
+        <input name="password" type="password" placeholder="Password"
+               autocomplete="current-password" required>
+        {% if error %}<p id="login-error">{{ error }}</p>{% endif %}
+        <button type="submit">Log in</button>
+      </form>
+    {% endif %}
+  </main>
+</body>
+</html>

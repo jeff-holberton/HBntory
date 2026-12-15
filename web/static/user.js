@@ -7,7 +7,6 @@ const body = document.getElementById("table-body");
 const search = document.getElementById("search");
 const statusText = document.getElementById("status");
 const refresh = document.getElementById("refresh");
-const user_branch_id = 1
 
 let products = [];
 let sortColumn = "id";
@@ -67,7 +66,11 @@ async function loadProducts() {
   refresh.disabled = true;
   statusText.textContent = "Loading...";
   try {
-    const response = await fetch(`/api/products/${user_branch_id}`);
+    const response = await fetch("/api/products");
+    if (response.status === 401) {
+      window.location.href = "/login";
+      throw new Error("Please log in again.");
+    }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     products = await response.json();
     render();
@@ -91,11 +94,13 @@ let editing = false;
 let selected = null;
 let successTimer;
 
-toggle.addEventListener("click", () => {
-  editing = !editing;
-  toggle.textContent = editing ? "Done editing" : "Edit quantities";
-  render();
-});
+if (toggle) {
+  toggle.addEventListener("click", () => {
+    editing = !editing;
+    toggle.textContent = editing ? "Done editing" : "Edit quantities";
+    render();
+  });
+}
 
 function openDialog(product) {
   selected = product;
@@ -134,7 +139,7 @@ form.addEventListener("submit", async (event) => {
   confirmButton.disabled = true;
   try {
     const response = await fetch(
-      `/api/products/${user_branch_id}/${selected.id}/quantity`, {
+      `/api/products/${selected.id}/quantity`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

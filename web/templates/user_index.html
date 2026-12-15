@@ -8,11 +8,16 @@
   <script src="{{ url_for('static', filename='user.js') }}" defer></script>
 </head>
 <body>
+  {% include "header.html" %}
   <main class="page">
     <h1>Products</h1>
     <div class="toolbar">
   		<button type="button" id="refresh">Refresh</button>
-      <button type="button" id="edit-toggle">Edit quantities</button>
+      {% if current_user.role == "commoner" %}
+        <button type="button" id="edit-toggle">Edit quantities</button>
+      {% else %}
+        <span class="note">View only</span>
+      {% endif %}
   		<input type="search" id="search" placeholder="Search, e.g. computer">
 	</div>
     <p id="status">Loading...</p>

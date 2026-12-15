@@ -18,29 +18,36 @@
             "name": "Felix Harding",
             "email": "swedishroyalty@king.org",
             "pwd_hash": "hash_function(argv)3",
-            "role": "noble",
+            "role": "commoner",
             "branch_id": 1
         },
         {
             "name": "Chris Prendergast",
             "email": "Chris@King.org",
             "pwd_hash": "hash_function(argv)4",
-            "role": "noble",
+            "role": "commoner",
             "branch_id": 1
         },
         {
             "name": "Jeff Mori Ulbaldini",
             "email": "italianstallion@horse.org",
             "pwd_hash": "hash_function(argv)5",
-            "role": "noble",
+            "role": "commoner",
             "branch_id": 2
         },
         {
             "name": "Nick Bath",
             "email": "squeakyclean@fresh.org",
             "pwd_hash": "hash_function(argv)6",
-            "role": "noble",
+            "role": "commoner",
             "branch_id": 2
+        },
+        {
+            "name": "admin",
+            "email": "admin@admin.com",
+            "pwd_hash": "Admin1234567890",
+            "role": "noble",
+            "branch_id": 0
         }
     ]
 }
