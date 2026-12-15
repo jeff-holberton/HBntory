@@ -35,9 +35,9 @@ def get_product(product_id: int) -> list:
 @mcp.tool()
 def branch_products(branch_id: int) -> list[dict]:
 	"""Get all products from specific branch"""
-
-	return make_request(f"{PRODUCT_API}/{branch_id}")
-
+	results = make_request(f"{PRODUCT_API}/{branch_id}")
+	slim = [{k: p.get(k) for k in COLUMNS} for p in results]
+	return slim
 
 if __name__ == "__main__":
 	mcp.run(transport="http", host="localhost", port=8000)

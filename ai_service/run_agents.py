@@ -9,6 +9,7 @@ from ai_service.agents.input_agent import input_agent
 from ai_service.agents.output_agent import create_output_agent
 from ai_service.agents.requests_agent import create_requests_agent
 from ai_service.tools.format_product_table import format_products_table
+from ai_service.tools.retry import run_with_retry
 
 
 import json
@@ -38,23 +39,22 @@ async def run_agents(topic: str) -> str:
     #Requests Agent
     requests_agent = create_requests_agent(input_text)
     requests_runner = InMemoryRunner(agent=requests_agent, app_name="requests_agent")
-    session = await requests_runner.session_service.create_session(
-        app_name="requests_agent", user_id="user"
-    )
-
     requests_message = types.Content(role="user", parts=[types.Part(text=input_text)])
-    
-    request_result = ""
-    tool_name = None
-    tool_response = None
 
-    async for event in requests_runner.run_async(
-        user_id="user", session_id=session.id, new_message=requests_message
-    ):
-        for resp in event.get_function_responses():
-            print("function resp: %s", resp.name, flush=True)
-            tool_name = resp.name
-            tool_response = resp.response
+    async def call_requests_agent():
+        session = await requests_runner.session_service.create_session(
+            app_name="requests_agent", user_id="user"
+        )
+        async for event in requests_runner.run_async(
+            user_id="user", session_id=session.id, new_message=requests_message
+        ):
+            for resp in event.get_function_responses():
+                print("function resp:", resp.name, flush=True)
+                return resp.name, resp.response
+        return None, None
+
+    print("")
+    tool_name, tool_response = await run_with_retry(call_requests_agent)
 
     print("tool called:", tool_name, flush=True)
 
