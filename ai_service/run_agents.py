@@ -83,7 +83,11 @@ async def run_agents(topic: str) -> str:
         if isinstance(data, str):
             data = json.loads(data)
         return format_products_table(data)
-    return "Sorry, I couldn't find that product."
+    
+    else tool_name == "unavailable"
+        data = tool_response["structuredContent"]["result"]
+        return data
+    
 
 def get_text(event) -> str:
     """Grabs only text from an AI output"""

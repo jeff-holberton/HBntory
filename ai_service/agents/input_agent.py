@@ -27,6 +27,7 @@ input_agent = LlmAgent(
         "If the input is a product name, category, or id, use get_product. "
         "Use branch_products if they ask for all products from branch 1 or 2"
         "Use list_products only when the user asks for all products and doesn't mention a branch . "
+        "If the user's input doesnt fit into any of the tools provided output unavailable "
     ),
     
 )

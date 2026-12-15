@@ -39,6 +39,11 @@ def branch_products(branch_id: int) -> list[dict]:
 	slim = [{k: p.get(k) for k in COLUMNS} for p in results]
 	return slim
 
+@mcp.tool()
+def unavailable_request() -> str:
+	message = "Sorry, but that request is out of my current scope."
+	return message
+
 if __name__ == "__main__":
 	mcp.run(transport="http", host="localhost", port=8000)
 	
