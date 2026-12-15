@@ -2,7 +2,7 @@ from email_validator import validate_email as validate, EmailNotValidError
 from backoffice.models.model_branch import Branch
 from backoffice.models.model_user import User
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
 ROLES = {"commoner", "noble"}
 ph = PasswordHasher()
@@ -34,7 +34,7 @@ def validate_email(session, email, skip_id=None):
 	try:
 		validate(email, check_deliverability=False)
 	except EmailNotValidError as e:
-		return str(e)
+		raise ValueError(str(e))
 	compare = session.query(User).filter_by(email=email).first()
 	if compare is not None and compare.id != skip_id:
 		raise ValueError("email already in use")
@@ -62,6 +62,6 @@ def validate_login(session, email, password):
         return None
     try:
         ph.verify(user.pwd_hash, password)
-    except VerifyMismatchError:
+    except VerifyMismatchError, InvalidHashError:
         return None
     return user
