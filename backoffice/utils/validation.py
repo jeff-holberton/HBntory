@@ -4,7 +4,9 @@ from backoffice.models.model_user import User
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
-ROLES = {"commoner", "noble"}
+ROLES = {"commoner", "noble", "king"}
+ADMIN = "noble"
+SUPER = "king"
 ph = PasswordHasher()
 
 def validate_user(session, user):
@@ -26,7 +28,7 @@ def validate_password(password):
 		not any(char.isspace() for char in password)
 	]
 	if not all(checks):
-		return "password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces"
+		raise ValueError("password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces")
 
 
 def validate_email(session, email, skip_id=None):
@@ -34,7 +36,7 @@ def validate_email(session, email, skip_id=None):
 	try:
 		validate(email, check_deliverability=False)
 	except EmailNotValidError as e:
-		return str(e)
+		raise e
 	compare = session.query(User).filter_by(email=email).first()
 	if compare is not None and compare.id != skip_id:
 		raise ValueError("email already in use")
@@ -51,12 +53,13 @@ def validate_branch(session, branch_id):
 	if session.get(Branch, branch_id) is None:
 		raise ValueError("branch does not exist")
 
+
 def validate_login(session, email, password):
     """
     Checks that the password hash matches what is
     stored against the email password hash
     """
-    user = session.query(User).fitler_by(
+    user = session.query(User).filter_by(
         email=email.strip().lower()).first()
     if user is None:
         return None

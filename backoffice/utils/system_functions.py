@@ -16,7 +16,7 @@ PARENT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(PARENT_DIR))
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
-ADMIN = "noble"
+
 ph = PasswordHasher()
 
 
@@ -39,11 +39,11 @@ def get_user(session, id):
 def delete_user(session, id):
     """deletes an existing user"""
     user = validate_user(session, id)
-    session.delete(user)
+    user.is_active = False
     session.commit()
 
 
-def create_user(session, branch, user_name, email, role, password="1Qasdadsasd"):
+def create_user(session, branch, user_name, email, role, password="Qasdadsasd123"):
 	"""Creates a new user"""
 	email = email.strip().lower()
 

@@ -4,7 +4,7 @@
 Makes a model user class
 """
 
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Boolean, Column, Integer, String, ForeignKey
 from .model_branch import Base
 
 class User(Base):
@@ -19,4 +19,5 @@ class User(Base):
     name = Column(String(128), nullable=False)
     email = Column(String(128), nullable=False, unique=True)
     pwd_hash = Column(String(128), nullable=False)
-    role = Column(String(128), nullable=False)
+    role = Column(String(128), default="commoner", nullable=False)
+    is_active = Column(Boolean, default=True, nullable=False)
