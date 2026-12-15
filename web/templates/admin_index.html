@@ -18,10 +18,14 @@
 	<dialog id="user-dialog">
 	<form id="user-form">
 		<h2>New user</h2>
-		<input name="branch_id" type="number" min="1" placeholder="Branch ID" required>
+		<label for="branch_id">Select a branch</label>
+		<select if="branch_id" name="branch_id" size="1">
+			<option value="1">Sydney</option>
+			<option value="2">Melbourne</option>
+		</select>
 		<input name="name" placeholder="Name" required>
 		<input name="email" type="email" placeholder="Email" required>
-		<input name="role" placeholder="Role" required>
+		<input name="password" placeholder="Password" required>
 		<p id="form-error"></p>
 		<div class="actions">
 		<button type="button" id="cancel" class="secondary">Cancel</button>

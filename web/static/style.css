@@ -202,6 +202,36 @@ dialog::backdrop { background: rgb(0 0 0 / 60%); }
   border-radius: 10px;
 }
 
+#user-form label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+#user-form select {
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+#user-form select:focus-visible,
+#user-form input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+#user-form option {
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+#user-form option:checked {
+  background: var(--accent) linear-gradient(0deg, var(--accent), var(--accent));
+  color: white;
+}
+
 #form-error { margin: 0; color: #ff7a95; }
 
 .actions { display: flex; justify-content: flex-end; gap: 8px; }

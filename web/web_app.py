@@ -50,9 +50,9 @@ def api_products(branch_id):
     return jsonify(products)
 
 
-def add_user(branch_id, name, email, role):
+def add_user(branch_id, name, email, password):
     session = start_session()
-    create_user(session, branch_id, name, email, role)
+    create_user(session, branch=branch_id, user_name=name, email=email, password=password)
     session.close()
 
 
@@ -97,16 +97,16 @@ def api_list_users():
 @app.route("/api/users", methods=["POST"])
 def api_add_user():
     data = request.get_json(silent=True) or {}
-    fields = ["branch_id", "name", "email", "role"]
+    fields = ["branch_id", "name", "email", "password"]
     values = {f: str(data.get(f, "")).strip() for f in fields}
     if not all(values.values()) or not values["branch_id"].isdecimal():
         return jsonify({"error": "All fields are required; branch is a number"}), 400
     values["branch_id"] = int(values["branch_id"])
     try:
         add_user(**values)
-    except Exception:
-        app.logger.exception("Add user failed")
-        return jsonify({"error": "Could not add user"}), 500
+    except Exception as error:
+        app.logger.exception("Add user")
+        return jsonify({"error": f"{error}"}), 500
     return jsonify({"ok": True}), 201
 
 def startApp():
