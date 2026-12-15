@@ -47,6 +47,10 @@ function render() {
 // Shared fetch helper: returns the JSON or throws the server's error
 async function request(url, options) {
   const response = await fetch(url, options);
+  if (response.status === 401) {
+    window.location.href = "/login";
+    throw new Error("Please log in again.");
+  }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error);
   return data;

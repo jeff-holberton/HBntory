@@ -1,0 +1,27 @@
+<header class="site-header">
+  <nav>
+    <a href="{{ url_for('index') }}"
+       {% if request.path == '/' %}class="active"{% endif %}>Home</a>
+
+    {% if not current_user.is_authenticated or current_user.role in ("commoner", "noble") %}
+      <a href="{{ url_for('user') }}"
+         {% if request.path == '/user' %}class="active"{% endif %}>User</a>
+    {% endif %}
+
+    {% if not current_user.is_authenticated or current_user.role == "noble" %}
+      <a href="{{ url_for('admin') }}"
+         {% if request.path == '/admin' %}class="active"{% endif %}>Admin</a>
+    {% endif %}
+  </nav>
+
+  <div class="account">
+    {% if current_user.is_authenticated %}
+      <span>{{ current_user.name }}</span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a class="button" href="{{ url_for('login') }}">Log in</a>
+    {% endif %}
+  </div>
+</header>
