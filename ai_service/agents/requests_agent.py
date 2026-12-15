@@ -19,6 +19,12 @@ def strip_thoughts(callback_context, llm_request) -> None:
     return None
 
 
+def skip_followup(tool, args, tool_context, tool_response):
+    """Stops the model from summarizing the tool result."""
+    tool_context.actions.skip_summarization = True
+    return None
+
+
 def create_requests_agent(input: str) -> Agent:
     """Creates an agent that will determine the users request from input"""
 
@@ -29,6 +35,8 @@ def create_requests_agent(input: str) -> Agent:
     tool_filter=[
         "get_product",
         "list_products",
+        "branch_products",
+        "unavaliable",
         ],
     )
     instruction=(
@@ -52,4 +60,5 @@ def create_requests_agent(input: str) -> Agent:
         instruction=instruction,
         tools=[mcp_tools],
         before_model_callback=strip_thoughts,
+        after_tool_callback=skip_followup,
 )
