@@ -25,7 +25,7 @@ body {
   display: flex;
   flex-direction: column;
   max-width: 75vw;
-  height: 100dvh;
+  height: calc(100dvh - var(--header-height));
   margin: 0 auto;
   padding: 0 16px 20px;
 }
@@ -202,6 +202,36 @@ dialog::backdrop { background: rgb(0 0 0 / 60%); }
   border-radius: 10px;
 }
 
+#user-form label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+#user-form select {
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+#user-form select:focus-visible,
+#user-form input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+#user-form option {
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+#user-form option:checked {
+  background: var(--accent) linear-gradient(0deg, var(--accent), var(--accent));
+  color: white;
+}
+
 #form-error { margin: 0; color: #ff7a95; }
 
 .actions { display: flex; justify-content: flex-end; gap: 8px; }
@@ -228,3 +258,63 @@ td button { padding: 2px 8px; }
 .segmented input:focus-visible + span { outline: 2px solid white; }
 
 #success-dialog { text-align: center; font-weight: 600; border-color: #22c55e; }
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  margin-top: 24px;
+}
+
+#login-form input {
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+#login-error { margin: 0; color: #ff7a95; }
+
+:root { --header-height: 56px; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header nav,
+.site-header .account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-header form { margin: 0; }
+
+.site-header a {
+  padding: 8px 16px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 20px;
+}
+
+.site-header a:hover { background: var(--border); }
+
+.site-header a.active,
+.site-header a.button {
+  color: white;
+  background: var(--accent);
+}
+
+.site-header a.button:hover { background: var(--accent-dark); }
+
+.note { color: var(--muted); }

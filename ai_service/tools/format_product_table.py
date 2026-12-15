@@ -31,6 +31,7 @@ def format_products_table(data: list[dict] | dict) -> str:
     "brand": "Brand",
     "unit_price": "Price",
     "branch_id": "Branch",
+    "available_quantity": "Quanitiy", 
     }
 
     

@@ -2,7 +2,7 @@ from email_validator import validate_email as validate, EmailNotValidError
 from backoffice.models.model_branch import Branch
 from backoffice.models.model_user import User
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
 ROLES = {"commoner", "noble", "king"}
 ADMIN = "noble"
@@ -28,7 +28,7 @@ def validate_password(password):
 		not any(char.isspace() for char in password)
 	]
 	if not all(checks):
-		raise ValueError("password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces")
+		raise ValueError("Password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces")
 
 
 def validate_email(session, email, skip_id=None):
@@ -65,6 +65,6 @@ def validate_login(session, email, password):
         return None
     try:
         ph.verify(user.pwd_hash, password)
-    except VerifyMismatchError:
+    except VerifyMismatchError, InvalidHashError:
         return None
     return user

@@ -12,6 +12,7 @@ from backoffice.utils.validation import (validate_user, validate_password,
 						validate_email, validate_role,
 						validate_branch)
 
+
 PARENT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(PARENT_DIR))
 BASE_DIR = Path(__file__).resolve().parent
@@ -43,9 +44,10 @@ def delete_user(session, id):
     session.commit()
 
 
-def create_user(session, branch, user_name, email, role, password="Qasdadsasd123"):
+def create_user(session, branch, user_name, email, password):
 	"""Creates a new user"""
 	email = email.strip().lower()
+	role = "commoner"
 
 	validate_branch(session, branch)
 	validate_email(session, email)
