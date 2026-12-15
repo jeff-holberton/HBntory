@@ -43,9 +43,10 @@ def delete_user(session, id):
     session.commit()
 
 
-def create_user(session, branch, user_name, email, role, password="1Qasdadsasd"):
+def create_user(session, branch, user_name, email, password):
 	"""Creates a new user"""
 	email = email.strip().lower()
+	role = "commoner"
 
 	validate_branch(session, branch)
 	validate_email(session, email)

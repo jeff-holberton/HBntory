@@ -26,7 +26,7 @@ def validate_password(password):
 		not any(char.isspace() for char in password)
 	]
 	if not all(checks):
-		return "password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces"
+		raise ValueError("Password must be 12 characters or longer, contain lower and uppercase characters, a number and no spaces")
 
 
 def validate_email(session, email, skip_id=None):
