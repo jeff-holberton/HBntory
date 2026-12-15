@@ -3,16 +3,17 @@ import json
 import sys
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
-from utils import system_functions
 from pathlib import Path
 
-PARENT_DIR = Path(__file__).resolve().parent.parent
-sys.path.append(str(PARENT_DIR))
 
-from models.model_branch import Branch, Base
-from models.model_stock import Stock
-from models.model_user import User
-from .generate_stock_data import generate_stock
+from backoffice.models.model_branch import Branch, Base
+from backoffice.models.model_stock import Stock
+from backoffice.models.model_user import User
+from backoffice.utils.generate_stock_data import generate_stock
+
+
+PARENT_DIR = Path(__file__).resolve().parent.parent
+
 
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
@@ -57,4 +58,4 @@ def create_table():
         session.commit()
 
 if __name__ == "__main__":
-    generate_table()
+    create_table()

@@ -8,7 +8,7 @@ import sys
 import random
 import json
 
-from models.model_branch import Branch
+from backoffice.models.model_branch import Branch
 
 def generate_stock():
 
