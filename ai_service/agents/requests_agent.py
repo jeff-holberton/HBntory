@@ -29,6 +29,7 @@ def create_requests_agent(input: str) -> Agent:
     tool_filter=[
         "get_product",
         "list_products",
+        "branch_products",
         ],
     )
     instruction=(

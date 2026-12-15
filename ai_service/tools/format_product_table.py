@@ -1,3 +1,6 @@
+"""Formats product data"""
+
+
 import json
 from html import escape
 
@@ -33,14 +36,11 @@ def format_products_table(data: list[dict] | dict) -> str:
     "branch_id": "Branch",
     "available_quantity": "Quanitiy", 
     }
-
-    
-    lines = []
     
     header = "".join(f"<th>{escape(label)}</th>" for label in columns.values())
     rows = "".join(
-        "<tr>" + "".join(f"<td>{escape(str(p.get(key, '')))}</td>" for key in columns) + "</tr>"
-        for p in data
+    "<tr>" + "".join(f"<td>{escape(cell_value(p, key))}</td>" for key in columns) + "</tr>"
+    for p in data
     )
     return (
         f"<div class='table-wrap'><table class='product-table'>"
