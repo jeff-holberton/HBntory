@@ -56,7 +56,7 @@ def validate_login(session, email, password):
     Checks that the password hash matches what is
     stored against the email password hash
     """
-    user = session.query(User).fitler_by(
+    user = session.query(User).filter_by(
         email=email.strip().lower()).first()
     if user is None:
         return None

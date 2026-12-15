@@ -4,7 +4,7 @@ import sys
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from pathlib import Path
-
+from argon2 import PasswordHasher
 
 from backoffice.models.model_branch import Branch, Base
 from backoffice.models.model_stock import Stock
@@ -13,13 +13,13 @@ from backoffice.utils.generate_stock_data import generate_stock
 
 
 PARENT_DIR = Path(__file__).resolve().parent.parent
-
-
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
 USER_PATH = PARENT_DIR / "config" / "users.json"
 BRANCH_PATH = PARENT_DIR / "config" / "branches.json"
 STOCK_PATH = PARENT_DIR / "config" / "stock.json"
+
+ph = PasswordHasher()
 
 def create_table():
     with open(USER_PATH, "r") as file:
@@ -39,7 +39,7 @@ def create_table():
 
         users = []
         for user in users_data["users"]:
-            users.append(User(name=user["name"], email=user["email"], pwd_hash=user["pwd_hash"], role=user["role"], branch_id=user["branch_id"]))
+            users.append(User(name=user["name"], email=user["email"], pwd_hash=ph.hash(user["pwd_hash"]), role=user["role"], branch_id=user["branch_id"]))
             
         session.add_all(users)
 
