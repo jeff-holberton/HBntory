@@ -28,6 +28,9 @@ The system includes two main areas:
 - Groq API (OpenAI)
 
 ## Setup Instructions #
+- create .env to match the .env.example
+- run "python -c "import secrets; print(secrets.token_urlsafe(32))" and place the output into SECRET_KEY=
+- Obtain a Groq API key and place into .env
 - run "./setup.sh" once
 - "./start.sh" to start the service
 

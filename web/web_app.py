@@ -71,9 +71,6 @@ def chat():
 
 @app.route("/api/products")
 def api_products():
-	denied = check_access("commoner", "noble")
-	if denied:
-		return denied
 	with start_session() as session:
 		products = list_products(session, current_user.branch_id)
 	return jsonify(products or [])

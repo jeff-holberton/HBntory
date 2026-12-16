@@ -64,6 +64,6 @@ def validate_login(session, email, password):
         return None
     try:
         ph.verify(user.pwd_hash, password)
-    except VerifyMismatchError, InvalidHashError:
+    except (VerifyMismatchError, InvalidHashError):
         return None
     return user

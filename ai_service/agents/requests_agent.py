@@ -36,7 +36,7 @@ def create_requests_agent(input: str) -> Agent:
         "get_product",
         "list_products",
         "branch_products",
-        "unavaliable",
+        "unavailable_request",
         ],
     )
     instruction=(

@@ -25,9 +25,10 @@ input_agent = LlmAgent(
         "list_products: which will get every product from both branches "
         "branch_products: which will return all products avaliable at a branch (melbourne or sydney) "
         "If the input is a product name, category, or id, use get_product. "
-        "Use branch_products if they ask for all products from branch 1 or 2"
+        "Use branch_products if they ask for all products from branch 1 or 2 "
+        "If the user asks for products from Melbourne use branch 2, from Sydney used branch 1. "
         "Use list_products only when the user asks for all products and doesn't mention a branch . "
-        "If the user's input doesnt fit into any of the tools provided output unavailable "
+        "You must always call a tool. If the request is 'unavailable' or matches no other tool, call unavailable_request. "
     ),
     
 )
