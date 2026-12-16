@@ -318,3 +318,27 @@ td button { padding: 2px 8px; }
 .site-header a.button:hover { background: var(--accent-dark); }
 
 .note { color: var(--muted); }
+
+#login-dialog-form { display: flex; flex-direction: column; gap: 12px; }
+#login-dialog-form h2 { margin: 0; }
+#login-dialog-form input {
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+#login-dialog-error { margin: 0; color: #ff7a95; }
+td button + button { margin-left: 6px; }
+tr.inactive td { color: var(--muted); opacity: 0.6; }
+
+tr.inactive td:not(:last-child) { color: var(--muted); opacity: 0.6; }
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  cursor: pointer;
+}

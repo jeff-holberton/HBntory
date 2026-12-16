@@ -23,7 +23,7 @@
         },
         {
             "name": "Chris Prendergast",
-            "email": "Chris@King.org",
+            "email": "chris@king.org",
             "pwd_hash": "hash_function(argv)4",
             "role": "commoner",
             "branch_id": 1

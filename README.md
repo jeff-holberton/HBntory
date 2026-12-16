@@ -28,13 +28,8 @@ The system includes two main areas:
 - Groq API (OpenAI)
 
 ## Setup Instructions #
-- pip install -r requirements.txt
-- docker compose -f API_DOCKER/docker-compose.yml up --build
-- **open new terminal**
-- python -m product_mcp_server.mcp_server
-- **open new terminal**
-- python -m backoffice.utils.create_table
-- python3 main.py
+- run "./setup.sh" once
+- "./start.sh" to start the service
 
 ## Client Web Interface
 Navigate to: **127.0.0.1:8005**

@@ -4,9 +4,8 @@ from backoffice.models.model_user import User
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
-ROLES = {"commoner", "noble", "king"}
+ROLES = {"commoner", "noble"}
 ADMIN = "noble"
-SUPER = "king"
 ph = PasswordHasher()
 
 def validate_user(session, user):
@@ -61,7 +60,7 @@ def validate_login(session, email, password):
     """
     user = session.query(User).filter_by(
         email=email.strip().lower()).first()
-    if user is None:
+    if user is None or not user.is_active:
         return None
     try:
         ph.verify(user.pwd_hash, password)
