@@ -85,7 +85,6 @@ async def run_agents(topic: str) -> str:
         return format_products_table(data)
     
     else:
-        tool_name == "unavailable"
         data = tool_response["structuredContent"]["result"]
         return data
     
