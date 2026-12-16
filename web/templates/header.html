@@ -3,12 +3,12 @@
     <a href="{{ url_for('index') }}"
        {% if request.path == '/' %}class="active"{% endif %}>Home</a>
 
-    {% if not current_user.is_authenticated or current_user.role in ("commoner", "noble") %}
+    {% if current_user.is_authenticated %}
       <a href="{{ url_for('user') }}"
          {% if request.path == '/user' %}class="active"{% endif %}>User</a>
     {% endif %}
 
-    {% if not current_user.is_authenticated or current_user.role == "noble" %}
+    {% if current_user.is_authenticated and current_user.role == "noble" %}
       <a href="{{ url_for('admin') }}"
          {% if request.path == '/admin' %}class="active"{% endif %}>Admin</a>
     {% endif %}
@@ -21,7 +21,25 @@
         <button type="submit">Log out</button>
       </form>
     {% else %}
-      <a class="button" href="{{ url_for('login') }}">Log in</a>
+        <button type="button" id="login-open">Log in</button>
     {% endif %}
   </div>
 </header>
+
+{% if not current_user.is_authenticated %}
+<dialog id="login-dialog">
+  <form id="login-dialog-form">
+    <h2>Log in</h2>
+    <input name="email" type="email" placeholder="Email"
+           autocomplete="username" required>
+    <input name="password" type="password" placeholder="Password"
+           autocomplete="current-password" required>
+    <p id="login-dialog-error"></p>
+    <div class="actions">
+      <button type="button" id="login-cancel" class="secondary">Cancel</button>
+      <button type="submit">Log in</button>
+    </div>
+  </form>
+</dialog>
+<script src="{{ url_for('static', filename='login.js') }}" defer></script>
+{% endif %}

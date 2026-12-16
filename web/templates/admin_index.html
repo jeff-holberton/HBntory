@@ -14,19 +14,22 @@
     <div class="toolbar">
   		<button type="button" id="open-dialog">New user</button>
   		<input type="search" id="search" placeholder="Search users">
+        <label class="toggle">
+  			<input type="checkbox" id="show-inactive"> Show deactivated users
+  		</label>
 	</div>
 
 	<dialog id="user-dialog">
 	<form id="user-form">
-		<h2>New user</h2>
+		<h2 id="dialog-title">New user</h2>
 		<label for="branch_id">Select a branch</label>
-		<select if="branch_id" name="branch_id" size="1">
+		<select id="branch_id" name="branch_id" size="1">
 			<option value="1">Sydney</option>
 			<option value="2">Melbourne</option>
 		</select>
 		<input name="name" placeholder="Name" required>
 		<input name="email" type="email" placeholder="Email" required>
-		<input name="password" placeholder="Password" required>
+		<input name="password" id="password" placeholder="Password" required>
 		<p id="form-error"></p>
 		<div class="actions">
 		<button type="button" id="cancel" class="secondary">Cancel</button>
@@ -34,6 +37,9 @@
 		</div>
 	</form>
 	</dialog>
+    <dialog id="success-dialog">
+      <p id="success-message"></p>
+    </dialog>
     <p id="status"></p>
     <div class="table-wrap">
       <table>

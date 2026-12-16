@@ -1,6 +1,4 @@
 """Formats product data"""
-
-
 import json
 from html import escape
 

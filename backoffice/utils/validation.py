@@ -5,6 +5,7 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
 ROLES = {"commoner", "noble"}
+ADMIN = "noble"
 ph = PasswordHasher()
 
 def validate_user(session, user):
@@ -34,7 +35,7 @@ def validate_email(session, email, skip_id=None):
 	try:
 		validate(email, check_deliverability=False)
 	except EmailNotValidError as e:
-		raise ValueError(str(e))
+		raise e
 	compare = session.query(User).filter_by(email=email).first()
 	if compare is not None and compare.id != skip_id:
 		raise ValueError("email already in use")
@@ -51,6 +52,7 @@ def validate_branch(session, branch_id):
 	if session.get(Branch, branch_id) is None:
 		raise ValueError("branch does not exist")
 
+
 def validate_login(session, email, password):
     """
     Checks that the password hash matches what is
@@ -58,7 +60,7 @@ def validate_login(session, email, password):
     """
     user = session.query(User).filter_by(
         email=email.strip().lower()).first()
-    if user is None:
+    if user is None or not user.is_active:
         return None
     try:
         ph.verify(user.pwd_hash, password)

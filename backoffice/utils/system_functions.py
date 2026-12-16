@@ -17,7 +17,7 @@ PARENT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(PARENT_DIR))
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
-ADMIN = "noble"
+
 ph = PasswordHasher()
 
 
@@ -29,6 +29,7 @@ def user_info(user):
 		"email": user.email,
 		"role": user.role,
 		"branch_id": user.branch_id,
+		"is_active": user.is_active
 	}
 
 
@@ -38,10 +39,18 @@ def get_user(session, id):
 
 
 def delete_user(session, id):
-    """deletes an existing user"""
+	"""soft deletes an existing user"""
+	user = validate_user(session, id)
+	user.is_active = False
+	session.commit()
+
+
+def reactivate_user(session, id):
+    """reactivates a soft deleted user"""
     user = validate_user(session, id)
-    session.delete(user)
+    user.is_active = True
     session.commit()
+    
 
 
 def create_user(session, branch, user_name, email, password):
@@ -86,22 +95,9 @@ def update_user(session, id, name=None, email=None, password=None, role=None, br
 
 def list_users(session):
 	"""Returns all users"""
-	query = select(User)
-	users = session.scalars(query).all()
+	users = session.scalars(select(User)).all()
+	return [user_info(user) for user in users]
 
-	user_list = []
-
-	for user in users:
-		user_dict = {
-			"id": user.id,
-			"name": user.name,
-			"email": user.email,
-			"role": user.role,
-			"branch_id": user.branch_id
-		}
-		user_list.append(user_dict)
-
-	return user_list
 
 def list_products(session, branch_id):
 	"""Returns all product at user's branch or all branches"""
