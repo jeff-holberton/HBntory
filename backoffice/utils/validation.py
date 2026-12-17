@@ -54,16 +54,16 @@ def validate_branch(session, branch_id):
 
 
 def validate_login(session, email, password):
-    """
-    Checks that the password hash matches what is
-    stored against the email password hash
-    """
-    user = session.query(User).filter_by(
-        email=email.strip().lower()).first()
-    if user is None or not user.is_active:
-        return None
-    try:
-        ph.verify(user.pwd_hash, password)
-    except VerifyMismatchError, InvalidHashError:
-        return None
-    return user
+	"""
+	Checks that the password hash matches what is
+	stored against the email password hash
+	"""
+	user = session.query(User).filter_by(
+		email=email.strip().lower()).first()
+	if user is None or not user.is_active:
+		return None
+	try:
+		ph.verify(user.pwd_hash, password)
+	except (VerifyMismatchError, InvalidHashError):
+		return None
+	return user

@@ -1,4 +1,3 @@
-"""Login handling and role-based access checks for the backoffice."""
 from flask import jsonify, redirect, request, url_for
 from flask_login import LoginManager, UserMixin, current_user
 from backoffice.utils.system_functions import get_user
@@ -9,7 +8,7 @@ login_manager.login_view = "login"
 
 
 class SessionUser(UserMixin):
-	"""The logged-in user, as plain values for Flask-Login """
+	"""the loggedin user as plain values for Flask-Login"""
 	def __init__(self, user):
 		self.id = user.id
 		self.name = user.name
@@ -19,7 +18,7 @@ class SessionUser(UserMixin):
 
 @login_manager.user_loader
 def load_user(user_id):
-	"""Reload the user on each request; inactive users are logged out"""
+	"""check the user on each request so deactivated users are logged out"""
 	with start_session() as session:
 		user = get_user(session, int(user_id))
 		if user is None or not user.is_active:
@@ -36,8 +35,8 @@ def safe_next(target):
 
 def check_access(*roles):
 	"""
-    Check that the current visitor may use this route
-	Returns None if they can, otherwise the response to send back
+    check that the current visitor can use this route
+	returns None if they can, otherwise the response to send back
     """
 	is_api = request.path.startswith("/api/")
 

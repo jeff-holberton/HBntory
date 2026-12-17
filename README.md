@@ -26,11 +26,17 @@ The system includes two main areas:
 
 # Setup and Basic Access
 ## Setup Instructions
-Run the following to setup the docker container, database, and install all dependencies:
+- Create .env to match the .env.example
+- Run the following bash command to create a secret key, and place the output into SECRET_KEY=
+```
+python -c "import secrets; print(secrets.token_urlsafe(32))
+```
+- Obtain a Groq API key and place into .env
+- Follow the following steps to setup the docker container, database, and install all dependencies:
 ```
 ./setup.sh
 ```
-Run the following to start the application:
+- Run the following to start the application:
 ```
 ./start.sh
 ```
