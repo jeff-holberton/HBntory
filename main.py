@@ -12,8 +12,7 @@ logging.getLogger("google_adk").setLevel(logging.CRITICAL)
 
 def main() -> None:
     startApp()
-    
-    
+
 
 if __name__ == "__main__":
     main()

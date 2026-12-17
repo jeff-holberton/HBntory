@@ -5,7 +5,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from pathlib import Path
 from argon2 import PasswordHasher
-
 from backoffice.models.model_branch import Branch, Base
 from backoffice.models.model_stock import Stock
 from backoffice.models.model_user import User
@@ -18,7 +17,6 @@ DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
 USER_PATH = PARENT_DIR / "config" / "users.json"
 BRANCH_PATH = PARENT_DIR / "config" / "branches.json"
 STOCK_PATH = PARENT_DIR / "config" / "stock.json"
-
 ph = PasswordHasher()
 
 def create_table():
@@ -26,7 +24,6 @@ def create_table():
         users_data = json.load(file)
     with open(BRANCH_PATH, "r") as file:
         branches_data = json.load(file)
-
 
     engine = create_engine(f"sqlite:///{DATABASE_PATH}")
     Base.metadata.create_all(engine)

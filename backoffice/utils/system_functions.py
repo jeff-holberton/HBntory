@@ -12,12 +12,10 @@ from backoffice.utils.validation import (validate_user, validate_password,
 						validate_email, validate_role,
 						validate_branch)
 
-
 PARENT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(PARENT_DIR))
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
-
 ph = PasswordHasher()
 
 
@@ -52,7 +50,6 @@ def reactivate_user(session, id):
     session.commit()
     
 
-
 def create_user(session, branch, user_name, email, password):
 	"""Creates a new user"""
 	email = email.strip().lower()
@@ -71,9 +68,8 @@ def create_user(session, branch, user_name, email, password):
 
 
 def update_user(session, id, name=None, email=None, password=None, role=None, branch=None):
-	"""Updates an existing users information"""
+	"""updates an existing users information"""
 	user = validate_user(session, id)
-
 	if name is not None:
 		user.name = name
 	if branch is not None:
@@ -94,16 +90,15 @@ def update_user(session, id, name=None, email=None, password=None, role=None, br
 
 
 def list_users(session):
-	"""Returns all users"""
+	"""returns all users"""
 	users = session.scalars(select(User)).all()
 	return [user_info(user) for user in users]
 
 
 def list_products(session, branch_id):
-	"""Returns all product at user's branch or all branches"""
+	"""returns all product at user's branch or all branches"""
 	if branch_id != 0 and session.get(Branch, branch_id) is None:
 		raise ValueError("Branch not found")
-
 	# add validation that user belongs to branch
 	
 	# Getting stock id and available quantity from database
@@ -116,7 +111,6 @@ def list_products(session, branch_id):
 			Stock.product_id, Stock.branch_id, Stock.available_quantity).where(
 			Stock.branch_id == branch_id)
 		stock = session.execute(query).all()
-
 
 	# Getting product details from API
 	url = "http://localhost:5001/api/v1/products"
@@ -131,10 +125,7 @@ def list_products(session, branch_id):
 				stock_dict["available_quantity"] = item[2]
 				stock_dict["branch_id"] = item[1]
 				stock_list.append({**product, "available_quantity": item[2], "branch_id": item[1]})
-
 	return stock_list
-
-
 
 
 def adjust_stock(session, product_id, branch_id, delta, quantity):
@@ -195,11 +186,7 @@ def adjust_stock(session, product_id, branch_id, delta, quantity):
 
 
 def validate_product(session, product):
-	"""Checks that the prodcut id is valid"""
+	"""checks that the prodcut id is valid"""
 	if session.get(Stock, product) is None:
 		raise ValueError("Product does not exist, consult stock list for valid product ids")
 	return True
-
-
-if __name__ == "__main__":
-	adjust_stock("root", "root", "inventory.db", 1, 1, 6)

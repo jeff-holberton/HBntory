@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-
 import requests
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 from pathlib import Path
-import sys
 import random
 import json
-
 from backoffice.models.model_branch import Branch
 
 def generate_stock():
-
+    """
+    gets the product list from the product API and the branch ids from the database
+    then initiates the database with the stock data and
+    randomizes the stock quantity for every product on each branch
+    """
     PARENT_DIR = Path(__file__).resolve().parent.parent
     DATABASE_PATH = PARENT_DIR / "data" / "inventory.db"
     STOCK_PATH = PARENT_DIR / "config" / "stock.json"

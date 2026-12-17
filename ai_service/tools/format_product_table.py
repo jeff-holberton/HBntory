@@ -1,7 +1,5 @@
 """Formats product data"""
-import json
 from html import escape
-
 
 BRANCHES = {
     1: "Sydney",
@@ -10,7 +8,7 @@ BRANCHES = {
 
 
 def cell_value(product: dict, key: str) -> str:
-    """Returns the display text for one cell."""
+    """returns the display text for one cell"""
     value = product.get(key, "")
     if key == "branch_id":
         return BRANCHES.get(value, str(value))
@@ -18,7 +16,7 @@ def cell_value(product: dict, key: str) -> str:
 
 
 def format_products_table(data: list[dict] | dict) -> str:
-    """Formats product JSON into a HTML table"""
+    """Formats the product JSON into a HTML table"""
     
     if isinstance(data, dict):
         data = [data]

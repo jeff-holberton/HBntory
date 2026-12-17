@@ -5,7 +5,7 @@ from ai_service.tools.make_request import make_request
 
 
 def find_product(data: list, product_id: int) -> dict:
-    """Searches product API for specific product"""
+    """Searches the product API for a specific product"""
     result = []
     for p in data:
         if p["id"] == product_id:
