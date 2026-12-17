@@ -1,4 +1,71 @@
 # System Architecture
+```mermaid
+---
+config:
+  theme: redux-color
+  look: classic
+---
+flowchart TB
+ subgraph USER["Users"]
+        ADMIN["Administrator"]
+        COMMON["Common User"]
+        CLIENT["Client"]
+  end
+ subgraph PERM["Flask Authentication"]
+        FULL["Admin Access"]
+        LIMITED["User Access"]
+  end
+ subgraph WEB["User Facing Flask Routes"]
+        CLIENT_ROUTE[/"client"\]
+        USER_ROUTE[/"user"\]
+        ADMIN_ROUTE[/"admin"\]
+  end
+ subgraph BACK_WEB["Back End Flask Routes"]
+        INT_API[/"user api"\]
+        PROD_API[/"products api"\]
+        CHAT[/"chat"\]
+  end
+ subgraph APP["Python Application Modules"]
+        AUTHO["Authorisation"]
+        INV["Inventory Management"]
+        USERS["User Management"]
+        CONS["Consult Stock"]
+  end
+ subgraph MCP["MCP Server"]
+        TOOLS["MCP Tools"]
+  end
+ subgraph AI["AI Agent"]
+        AGENT["Agent"]
+        MCPCLIENT["MCP Client"]
+  end
+ subgraph DATA["Local Database"]
+        ORM["SQLAlchemy"]
+        DB[("SQLite Database")]
+  end
+ subgraph API["External API"]
+        DOCKER["DOCKER"]
+  end
+    USER --> WEB
+    USER_ROUTE -- CSS/HTML --> LIMITED
+    ADMIN_ROUTE -- CSS/HTML --> FULL
+    CLIENT_ROUTE -- JavaScript POST --> CHAT
+    CHAT --> AGENT
+    AUTHO --> ORM
+    AUTHO -- Admin Access --> USERS
+    INV --> ORM & API
+    USERS --> ORM
+    ORM --> DB
+    AGENT --> MCPCLIENT
+    MCPCLIENT --> TOOLS
+    INT_API --> AUTHO
+    AUTHO -- User Access --> INV
+    CONS --> ORM & API
+    TOOLS --> CONS
+    FULL --> INT_API & PROD_API
+    LIMITED --> PROD_API
+    PROD_API --> CONS
+    PROD_API -- User Access --> AUTHO
+```
 
 ## Services
 
@@ -22,10 +89,71 @@ The Product MCP Server is responsible for communicating with the External Produc
 
 ## Service Communication
 ### Backend Service
-ADD MERMAID FLOWCHART?!?!
+```mermaid
+sequenceDiagram
+  autonumber
+  
+  actor User
+  participant Backoffice as Backoffice Service
+  participant Database as Relational Database
+  participant API as External Product API
+
+Note over User, Database: User Login
+
+  User->>Backoffice: Logs in
+    alt Correct login
+        Backoffice->>Database: Queries hash
+        Database->>Backoffice: Found
+        Backoffice->>User: Login confirmed  
+    else Incorrect login
+        Database->>Backoffice: Not found
+        Backoffice->>User: Incorrect login details
+    end
+    Backoffice->>User: Provides role based endpoint
+  
+Note over User, API: Searching Products
+  User->>Backoffice: Searches products
+  Backoffice->>Database: Queries database for user's branch's stock
+  Database->>Backoffice: Returns product IDs and stock
+  Backoffice->>API: Requests product IDs information
+  API->>Backoffice: Returns JSON file
+  Backoffice->>User: Displays product table
+
+Note over User, Database: Updating Stock
+  User->>Backoffice: Update stock
+  Backoffice->>Database: Queries user role
+    alt Eligible privelege
+        Database->>Backoffice: Correct role
+
+    else Ineligible privelege
+        Database->>Backoffice: Incorrect role
+        Backoffice->>User: Need permission
+    end
+  Backoffice->>Database: Update stock
+  Backoffice->>User: Stock update confirmed
+```
 
 ### Client Web Interface
-ADD MERMAID FLOWCHART?!?!
+```mermaid
+sequenceDiagram
+  autonumber
+  
+  actor Client
+  participant Interface as Client Web Interface
+  participant AI as Ai Query Service
+  participant MCP as Product MCP Server
+  Client->>AI: Request product information
+  AI->>MCP: Request Data
+  participant API as External Product API
+  MCP->>API: API Pull request
+  participant Database as Relational Database
+  API->>MCP: Returns Product ID
+  MCP->>Database: Query using Product ID
+  Database->>MCP: Returns product information
+  MCP->>AI: Transforms data
+  AI->>Client: Returns requested information
+  Note over Client, Database: One product information request
+```
 
 ## Data
 ### Local Data
