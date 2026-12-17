@@ -78,17 +78,14 @@ async def run_agents(topic: str) -> str:
                 if text:
                     return escape(text)
                   
-    elif tool_name == "list_products" or tool_name == "branch_products":
+    elif tool_name in ("list_products", "branch_products"):
+        if tool_response.get("isError"):
+            return tool_response["content"][0]["text"]
         data = tool_response["structuredContent"]["result"]
-        if isinstance(data, str):
-            data = json.loads(data)
         return format_products_table(data)
     
-    else:
-        tool_name == "unavailable"
-        data = tool_response["structuredContent"]["result"]
-        return data
-    
+    elif tool_name == "unavailable_request":
+        return tool_response["structuredContent"]["result"]
 
 def get_text(event) -> str:
     """Grabs only text from an AI output"""
