@@ -40,7 +40,7 @@ Navigate to: **127.0.0.1:8005**
 Use the text box and send button/enter key to ask any of the below questions:
 1. Provide me with all products avaliable.
 2. Show me information on product 35.
-3. What products do you have avaliable at branch 1 (Sydney).
+3. What products do you have avaliable in Melbourne?
 
 ## Backoffice
 **Common User:**
